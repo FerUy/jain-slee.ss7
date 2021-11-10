@@ -27,9 +27,11 @@ public class CircuitActivity implements Serializable {
 	
 	/**
 	 * Create client transaction activity
-	 * @param arg0
+	 * @param message
+	 * @param dpc
+	 * @param isupProvider
 	 * @return
-	 * @throws TransactionAlredyExistsException
+	 * @throws TransactionAlreadyExistsException
 	 * @throws IllegalArgumentException
 	 * @throws ActivityAlreadyExistsException
 	 * @throws NullPointerException
@@ -94,7 +96,7 @@ public class CircuitActivity implements Serializable {
 		return CircuitActivity.generateTransactionKey(cic, dpc, type);
 	}
 	
-	public static long generateTransactionKey(int cic,int dpc, int code)
+	public static long generateTransactionKey(int cic, int dpc, int code)
 	{
 		long currValue=dpc;
 		currValue=(currValue<<14) + (long)cic;

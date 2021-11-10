@@ -16,7 +16,7 @@
 	
 	<programlisting language="java">
 
-package org.mobicents.slee.resource.tcap;
+package org.restcomm.slee.resource.tcap;
 
 import javax.slee.ActivityContextInterface;
 import javax.slee.FactoryException;

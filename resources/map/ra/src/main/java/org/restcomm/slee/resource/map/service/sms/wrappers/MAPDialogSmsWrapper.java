@@ -139,6 +139,36 @@ public class MAPDialogSmsWrapper extends MAPDialogWrapper<MAPDialogSms> implemen
 		this.wrappedDialog.addMtForwardShortMessageResponse(arg0, arg1, arg2);
 	}
 
+
+	public Long addSendRoutingInfoForSMRequest(ISDNAddressString msisdn, boolean sm_RP_PRI, AddressString serviceCentreAddress,
+											   MAPExtensionContainer extensionContainer, boolean gprsSupportIndicator, SM_RP_MTI sM_RP_MTI, SM_RP_SMEA sM_RP_SMEA,
+											   SMDeliveryNotIntended smDeliveryNotIntended, boolean ipSmGwGuidanceIndicator, IMSI imsi,
+											   boolean t4TriggerIndicator, boolean singleAttemptDelivery, TeleserviceCode teleservice, CorrelationID correlationID)
+			throws MAPException {
+		return this.wrappedDialog.addSendRoutingInfoForSMRequest(msisdn, sm_RP_PRI, serviceCentreAddress, extensionContainer,
+				gprsSupportIndicator, sM_RP_MTI, sM_RP_SMEA, smDeliveryNotIntended, ipSmGwGuidanceIndicator, imsi,
+				t4TriggerIndicator, singleAttemptDelivery, teleservice, correlationID);
+	}
+
+
+
+	public Long addSendRoutingInfoForSMRequest(int customInvokeTimeout, ISDNAddressString msisdn, boolean sm_RP_PRI,
+											   AddressString serviceCentreAddress, MAPExtensionContainer extensionContainer, boolean gprsSupportIndicator,
+											   SM_RP_MTI sM_RP_MTI, SM_RP_SMEA sM_RP_SMEA, SMDeliveryNotIntended smDeliveryNotIntended,
+											   boolean ipSmGwGuidanceIndicator, IMSI imsi, boolean t4TriggerIndicator, boolean singleAttemptDelivery,
+											   TeleserviceCode teleservice, CorrelationID correlationID) throws MAPException {
+		return this.wrappedDialog.addSendRoutingInfoForSMRequest(customInvokeTimeout, msisdn, sm_RP_PRI, serviceCentreAddress,
+				extensionContainer, gprsSupportIndicator, sM_RP_MTI, sM_RP_SMEA, smDeliveryNotIntended,
+				ipSmGwGuidanceIndicator, imsi, t4TriggerIndicator, singleAttemptDelivery, teleservice, correlationID);
+	}
+
+
+	public void addSendRoutingInfoForSMResponse(long invokeId, IMSI imsi, LocationInfoWithLMSI locationInfoWithLMSI,
+												MAPExtensionContainer extensionContainer, Boolean mwdSet, IpSmGwGuidance ipSmGwGuidance) throws MAPException {
+		this.wrappedDialog.addSendRoutingInfoForSMResponse(invokeId, imsi, locationInfoWithLMSI, extensionContainer, mwdSet,
+				ipSmGwGuidance);
+	}
+
 	public Long addReportSMDeliveryStatusRequest(ISDNAddressString arg0, AddressString arg1, SMDeliveryOutcome arg2,
 			Integer arg3, MAPExtensionContainer arg4, boolean arg5, boolean arg6, SMDeliveryOutcome arg7, Integer arg8)
 			throws MAPException {
@@ -158,34 +188,6 @@ public class MAPDialogSmsWrapper extends MAPDialogWrapper<MAPDialogSms> implemen
 		this.wrappedDialog.addReportSMDeliveryStatusResponse(arg0, arg1, arg2);
 	}
 
-    @Override
-    public Long addSendRoutingInfoForSMRequest(ISDNAddressString msisdn, boolean sm_RP_PRI, AddressString serviceCentreAddress,
-            MAPExtensionContainer extensionContainer, boolean gprsSupportIndicator, SM_RP_MTI sM_RP_MTI, SM_RP_SMEA sM_RP_SMEA,
-            SMDeliveryNotIntended smDeliveryNotIntended, boolean ipSmGwGuidanceIndicator, IMSI imsi,
-            boolean t4TriggerIndicator, boolean singleAttemptDelivery, TeleserviceCode teleservice, CorrelationID correlationID)
-            throws MAPException {
-        return this.wrappedDialog.addSendRoutingInfoForSMRequest(msisdn, sm_RP_PRI, serviceCentreAddress, extensionContainer,
-                gprsSupportIndicator, sM_RP_MTI, sM_RP_SMEA, smDeliveryNotIntended, ipSmGwGuidanceIndicator, imsi,
-                t4TriggerIndicator, singleAttemptDelivery, teleservice, correlationID);
-    }
-
-    @Override
-    public Long addSendRoutingInfoForSMRequest(int customInvokeTimeout, ISDNAddressString msisdn, boolean sm_RP_PRI,
-            AddressString serviceCentreAddress, MAPExtensionContainer extensionContainer, boolean gprsSupportIndicator,
-            SM_RP_MTI sM_RP_MTI, SM_RP_SMEA sM_RP_SMEA, SMDeliveryNotIntended smDeliveryNotIntended,
-            boolean ipSmGwGuidanceIndicator, IMSI imsi, boolean t4TriggerIndicator, boolean singleAttemptDelivery,
-            TeleserviceCode teleservice, CorrelationID correlationID) throws MAPException {
-        return this.wrappedDialog.addSendRoutingInfoForSMRequest(customInvokeTimeout, msisdn, sm_RP_PRI, serviceCentreAddress,
-                extensionContainer, gprsSupportIndicator, sM_RP_MTI, sM_RP_SMEA, smDeliveryNotIntended,
-                ipSmGwGuidanceIndicator, imsi, t4TriggerIndicator, singleAttemptDelivery, teleservice, correlationID);
-    }
-
-    @Override
-    public void addSendRoutingInfoForSMResponse(long invokeId, IMSI imsi, LocationInfoWithLMSI locationInfoWithLMSI,
-            MAPExtensionContainer extensionContainer, Boolean mwdSet, IpSmGwGuidance ipSmGwGuidance) throws MAPException {
-        this.wrappedDialog.addSendRoutingInfoForSMResponse(invokeId, imsi, locationInfoWithLMSI, extensionContainer, mwdSet,
-                ipSmGwGuidance);
-    }
 
     @Override
     public Long addReadyForSMRequest(IMSI imsi, AlertReason alertReason, boolean alertReasonIndicator, MAPExtensionContainer extensionContainer,
@@ -215,14 +217,40 @@ public class MAPDialogSmsWrapper extends MAPDialogWrapper<MAPDialogSms> implemen
         return this.wrappedDialog.addNoteSubscriberPresentRequest(customInvokeTimeout, imsi);
     }
 
-    @Override
-    public Boolean isDoNotSendProtcolVersion() {
-        return this.wrappedDialog.isDoNotSendProtcolVersion();
-    }
+	public int getShortTimer() {
+		return this.wrappedDialog.getShortTimer();
+	}
 
-    @Override
-    public void setDoNotSendProtocolVersion(Boolean isSendProtocolVersion) {
-        this.wrappedDialog.setDoNotSendProtocolVersion(isSendProtocolVersion);
-    }
+	public int getMediumTimer() {
+		return this.wrappedDialog.getMediumTimer();
+	}
 
+	public int getLongTimer() {
+		return this.wrappedDialog.getLongTimer();
+	}
+
+	public Boolean isDoNotSendProtocolVersion() {
+		return this.wrappedDialog.isDoNotSendProtocolVersion();
+	}
+
+	public void setDoNotSendProtocolVersion(Boolean isSendProtocolVersion) {
+		this.wrappedDialog.setDoNotSendProtocolVersion(isSendProtocolVersion);
+	}
+
+	public long getIdleTaskTimeout() {
+		return this.wrappedDialog.getIdleTaskTimeout();
+	}
+
+	public void setIdleTaskTimeout(long l) {
+		this.wrappedDialog.setIdleTaskTimeout(l);
+	}
+
+	public long getStartTimeDialog() {
+		return this.wrappedDialog.getStartTimeDialog();
+	}
+
+	@Override
+	public void setExtensionContainer(MAPExtensionContainer mapExtensionContainer) {
+		this.wrappedDialog.setExtensionContainer(mapExtensionContainer);
+	}
 }

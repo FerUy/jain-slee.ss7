@@ -18,11 +18,11 @@ Name::
   ss7.map. 
 
 Event Class::
-  org.mobicents.slee.resource.map.events 
+  org.restcomm.slee.resource.map.events 
 
 Version for all defined events is 1.0
 
-Vendor for all defined events is org.mobicents
+Vendor for all defined events is org.restcomm
 
 Spaces where introduced in `Name` column values, to correctly render the table.
 Please remove them when using copy/paste. 
@@ -51,11 +51,11 @@ Name::
   ss7.map. 
 
 Event Class::
-  org.mobicents.slee.resource.map.events 
+  org.restcomm.slee.resource.map.events 
 
 Version for all defined events is 1.0
 
-Vendor for all defined events is org.mobicents
+Vendor for all defined events is org.restcomm
 
 Spaces where introduced in `Name` column values, to correctly render the table.
 Please remove them when using copy/paste. 
@@ -95,7 +95,7 @@ Event Class::
 
 Version for all defined events is 1.0
 
-Vendor for all defined events is org.mobicents
+Vendor for all defined events is org.restcomm
 
 Spaces where introduced in `Name` column values, to correctly render the table.
 Please remove them when using copy/paste. 
@@ -129,7 +129,7 @@ Event Class::
 
 Version for all defined events is 1.0
 
-Vendor for all defined events is org.mobicents
+Vendor for all defined events is org.restcomm
 
 Spaces where introduced in `Name` column values, to correctly render the table.
 Please remove them when using copy/paste. 
@@ -161,7 +161,7 @@ Event Class::
 
 Version for all defined events is 1.0
 
-Vendor for all defined events is org.mobicents
+Vendor for all defined events is org.restcomm
 
 Spaces where introduced in `Name` column values, to correctly render the table.
 Please remove them when using copy/paste. 
@@ -193,7 +193,7 @@ Event Class::
 
 Version for all defined events is 1.0
 
-Vendor for all defined events is org.mobicents
+Vendor for all defined events is org.restcomm
 
 Spaces where introduced in `Name` column values, to correctly render the table.
 Please remove them when using copy/paste. 
@@ -225,7 +225,7 @@ Event Class::
 
 Version for all defined events is 1.0
 
-Vendor for all defined events is org.mobicents
+Vendor for all defined events is org.restcomm
 
 Spaces where introduced in `Name` column values, to correctly render the table.
 Please remove them when using copy/paste. 
@@ -257,7 +257,7 @@ Event Class::
 
 Version for all defined events is 1.0
 
-Vendor for all defined events is org.mobicents
+Vendor for all defined events is org.restcomm
 
 Spaces where introduced in `Name` column values, to correctly render the table.
 Please remove them when using copy/paste. 
@@ -291,7 +291,7 @@ Event Class::
 
 Version for all defined events is 1.0
 
-Vendor for all defined events is org.mobicents
+Vendor for all defined events is org.restcomm
 
 Spaces where introduced in `Name` column values, to correctly render the table.
 Please remove them when using copy/paste. 
@@ -327,7 +327,7 @@ Event Class::
 
 Version for all defined events is 1.0
 
-Vendor for all defined events is org.mobicents
+Vendor for all defined events is org.restcomm
 
 Spaces where introduced in `Name` column values, to correctly render the table.
 Please remove them when using copy/paste. 
@@ -363,7 +363,7 @@ Event Class::
 
 Version for all defined events is 1.0
 
-Vendor for all defined events is org.mobicents
+Vendor for all defined events is org.restcomm
 
 Spaces where introduced in `Name` column values, to correctly render the table.
 Please remove them when using copy/paste. 

@@ -23,7 +23,6 @@
 package org.restcomm.slee.resource.map.service.supplementary.wrappers;
 
 import org.restcomm.protocols.ss7.map.api.MAPApplicationContext;
-import org.restcomm.protocols.ss7.map.api.MAPDialog;
 import org.restcomm.protocols.ss7.map.api.MAPException;
 import org.restcomm.protocols.ss7.map.api.MAPProvider;
 import org.restcomm.protocols.ss7.map.api.dialog.ServingCheckData;
@@ -57,9 +56,9 @@ public class MAPServiceSupplementaryWrapper implements MAPServiceSupplementary {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.restcomm.protocols.ss7.map.api.MAPServiceBase#acivate()
+	 * @see org.restcomm.protocols.ss7.map.api.MAPServiceBase#activate()
 	 */
-	public void acivate() {
+	public void activate() {
 		throw new UnsupportedOperationException();
 
 	}

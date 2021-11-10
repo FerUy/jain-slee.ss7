@@ -45,14 +45,15 @@ public class MAPServicePdpContextActivationWrapper implements MAPServicePdpConte
 	protected MAPProviderWrapper mapProviderWrapper;
 
 	/**
+	 * @param mapProviderWrapper
 	 * @param mapServicePdpContextActivation
 	 */
-	public MAPServicePdpContextActivationWrapper(MAPProviderWrapper mapProviderWrapper, MAPServicePdpContextActivation mapPdpContextActivation) {
-		this.wrappedPdpContextActivation = mapPdpContextActivation;
+	public MAPServicePdpContextActivationWrapper(MAPProviderWrapper mapProviderWrapper, MAPServicePdpContextActivation mapServicePdpContextActivation) {
+		this.wrappedPdpContextActivation = mapServicePdpContextActivation;
 		this.mapProviderWrapper = mapProviderWrapper;
 	}
 
-	public void acivate() {
+	public void activate() {
 		throw new UnsupportedOperationException();
 	}
 

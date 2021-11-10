@@ -31,7 +31,7 @@
 			   		<entry>tcapJndi</entry>
 			   	    <entry>JNDI name of TCAP stack</entry>
 			   	    <entry>java.lang.String</entry>
-			   	    <entry>java:/mobicents/ss7/tcap</entry>
+			   	    <entry>java:/restcomm/ss7/tcap</entry>
 			    </row>
 			</tbody>
 	 	</tgroup>

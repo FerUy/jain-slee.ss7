@@ -42,24 +42,22 @@ import org.restcomm.slee.resource.map.MAPResourceAdaptor;
 import org.restcomm.slee.resource.map.wrappers.MAPDialogWrapper;
 
 /**
- * 
  * @author sergey vetyutnev
- * 
  */
 public class MAPDialogOamWrapper extends MAPDialogWrapper<MAPDialogOam> implements MAPDialogOam {
 
-	public MAPDialogOamWrapper(MAPDialogOam wrappedDialog, MAPDialogActivityHandle activityHandle,
-			MAPResourceAdaptor ra) {
-		super(wrappedDialog, activityHandle, ra);
-	}
+    public MAPDialogOamWrapper(MAPDialogOam wrappedDialog, MAPDialogActivityHandle activityHandle,
+                               MAPResourceAdaptor ra) {
+        super(wrappedDialog, activityHandle, ra);
+    }
 
-	@Override
-	public MAPDialogOam getWrappedDialog() {
-		return this.wrappedDialog;
-	}
+    @Override
+    public MAPDialogOam getWrappedDialog() {
+        return this.wrappedDialog;
+    }
 
 
-	@Override
+    @Override
     public Long addSendImsiRequest(ISDNAddressString msisdn) throws MAPException {
         return this.wrappedDialog.addSendImsiRequest(msisdn);
     }
@@ -76,8 +74,8 @@ public class MAPDialogOamWrapper extends MAPDialogWrapper<MAPDialogOam> implemen
 
     @Override
     public Long addActivateTraceModeRequest(IMSI imsi, TraceReference traceReference, TraceType traceType, AddressString omcId,
-            MAPExtensionContainer extensionContainer, TraceReference2 traceReference2, TraceDepthList traceDepthList, TraceNETypeList traceNeTypeList,
-            TraceInterfaceList traceInterfaceList, TraceEventList traceEventList, GSNAddress traceCollectionEntity, MDTConfiguration mdtConfiguration)
+                                            MAPExtensionContainer extensionContainer, TraceReference2 traceReference2, TraceDepthList traceDepthList, TraceNETypeList traceNeTypeList,
+                                            TraceInterfaceList traceInterfaceList, TraceEventList traceEventList, GSNAddress traceCollectionEntity, MDTConfiguration mdtConfiguration)
             throws MAPException {
         return this.wrappedDialog.addActivateTraceModeRequest(imsi, traceReference, traceType, omcId, extensionContainer, traceReference2, traceDepthList,
                 traceNeTypeList, traceInterfaceList, traceEventList, traceCollectionEntity, mdtConfiguration);
@@ -85,8 +83,8 @@ public class MAPDialogOamWrapper extends MAPDialogWrapper<MAPDialogOam> implemen
 
     @Override
     public Long addActivateTraceModeRequest(int customInvokeTimeout, IMSI imsi, TraceReference traceReference, TraceType traceType, AddressString omcId,
-            MAPExtensionContainer extensionContainer, TraceReference2 traceReference2, TraceDepthList traceDepthList, TraceNETypeList traceNeTypeList,
-            TraceInterfaceList traceInterfaceList, TraceEventList traceEventList, GSNAddress traceCollectionEntity, MDTConfiguration mdtConfiguration)
+                                            MAPExtensionContainer extensionContainer, TraceReference2 traceReference2, TraceDepthList traceDepthList, TraceNETypeList traceNeTypeList,
+                                            TraceInterfaceList traceInterfaceList, TraceEventList traceEventList, GSNAddress traceCollectionEntity, MDTConfiguration mdtConfiguration)
             throws MAPException {
         return this.wrappedDialog.addActivateTraceModeRequest(customInvokeTimeout, imsi, traceReference, traceType, omcId, extensionContainer, traceReference2,
                 traceDepthList, traceNeTypeList, traceInterfaceList, traceEventList, traceCollectionEntity, mdtConfiguration);
@@ -98,13 +96,47 @@ public class MAPDialogOamWrapper extends MAPDialogWrapper<MAPDialogOam> implemen
     }
 
     @Override
-    public Boolean isDoNotSendProtcolVersion() {
-        return this.wrappedDialog.isDoNotSendProtcolVersion();
+    public int getShortTimer() {
+        return this.wrappedDialog.getShortTimer();
     }
 
     @Override
-    public void setDoNotSendProtocolVersion(Boolean isSendProtocolVersion) {
-        this.wrappedDialog.setDoNotSendProtocolVersion(isSendProtocolVersion);
+    public int getMediumTimer() {
+        return this.wrappedDialog.getMediumTimer();
     }
 
+    @Override
+    public int getLongTimer() {
+        return this.wrappedDialog.getLongTimer();
+    }
+
+    @Override
+    public Boolean isDoNotSendProtocolVersion() {
+        return this.wrappedDialog.isDoNotSendProtocolVersion();
+    }
+
+    @Override
+    public void setDoNotSendProtocolVersion(Boolean aBoolean) {
+        this.wrappedDialog.setDoNotSendProtocolVersion(aBoolean);
+    }
+
+    @Override
+    public long getIdleTaskTimeout() {
+        return this.wrappedDialog.getIdleTaskTimeout();
+    }
+
+    @Override
+    public void setIdleTaskTimeout(long l) {
+        this.wrappedDialog.setIdleTaskTimeout(l);
+    }
+
+    @Override
+    public long getStartTimeDialog() {
+        return this.wrappedDialog.getStartTimeDialog();
+    }
+
+    @Override
+    public void setExtensionContainer(MAPExtensionContainer mapExtensionContainer) {
+        this.wrappedDialog.setExtensionContainer(mapExtensionContainer);
+    }
 }

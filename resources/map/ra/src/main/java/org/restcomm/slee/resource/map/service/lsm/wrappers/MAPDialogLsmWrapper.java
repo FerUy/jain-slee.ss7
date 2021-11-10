@@ -38,98 +38,162 @@ import org.restcomm.slee.resource.map.MAPResourceAdaptor;
 import org.restcomm.slee.resource.map.wrappers.MAPDialogWrapper;
 
 /**
- * 
  * @author amit bhayani
- *
+ * @author <a href="mailto:fernando.mendioroz@gmail.com"> Fernando Mendioroz </a>
  */
 public class MAPDialogLsmWrapper extends MAPDialogWrapper<MAPDialogLsm> implements MAPDialogLsm {
 
-	public MAPDialogLsmWrapper(MAPDialogLsm wrappedDialog, MAPDialogActivityHandle activityHandle, MAPResourceAdaptor ra) {
-		super(wrappedDialog, activityHandle, ra);
-	}
-
-	@Override
-	public MAPDialogLsm getWrappedDialog() {
-		return this.wrappedDialog;
-	}
-
-	public Long addProvideSubscriberLocationRequest(LocationType arg0, ISDNAddressString arg1, LCSClientID arg2, boolean arg3, IMSI arg4,
-			ISDNAddressString arg5, LMSI arg6, IMEI arg7, LCSPriority arg8, LCSQoS arg9, MAPExtensionContainer arg10, SupportedGADShapes arg11, Integer arg12,
-			Integer arg13, LCSCodeword arg14, LCSPrivacyCheck arg15, AreaEventInfo arg16, GSNAddress arg17, boolean arg18, PeriodicLDRInfo arg19,
-			ReportingPLMNList arg20) throws MAPException {
-		return this.wrappedDialog.addProvideSubscriberLocationRequest(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13,
-				arg14, arg15, arg16, arg17, arg18, arg19, arg20);
-	}
-
-	public Long addProvideSubscriberLocationRequest(int arg0, LocationType arg1, ISDNAddressString arg2, LCSClientID arg3, boolean arg4, IMSI arg5,
-			ISDNAddressString arg6, LMSI arg7, IMEI arg8, LCSPriority arg9, LCSQoS arg10, MAPExtensionContainer arg11, SupportedGADShapes arg12, Integer arg13,
-			Integer arg14, LCSCodeword arg15, LCSPrivacyCheck arg16, AreaEventInfo arg17, GSNAddress arg18, boolean arg19, PeriodicLDRInfo arg20,
-			ReportingPLMNList arg21) throws MAPException {
-		return this.wrappedDialog.addProvideSubscriberLocationRequest(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13,
-				arg14, arg15, arg16, arg17, arg18, arg19, arg20, arg21);
-	}
-
-	public void addProvideSubscriberLocationResponse(long arg0, ExtGeographicalInformation arg1, PositioningDataInformation arg2,
-			UtranPositioningDataInfo arg3, Integer arg4, AddGeographicalInformation arg5, MAPExtensionContainer arg6, boolean arg7,
-			CellGlobalIdOrServiceAreaIdOrLAI arg8, boolean arg9, AccuracyFulfilmentIndicator arg10, VelocityEstimate arg11, boolean arg12,
-			GeranGANSSpositioningData arg13, UtranGANSSpositioningData arg14, ServingNodeAddress arg15) throws MAPException {
-		this.wrappedDialog.addProvideSubscriberLocationResponse(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14,
-				arg15);
-	}
-
-	public Long addSendRoutingInfoForLCSRequest(ISDNAddressString arg0, SubscriberIdentity arg1,
-			MAPExtensionContainer arg2) throws MAPException {
-		return this.wrappedDialog.addSendRoutingInfoForLCSRequest(arg0, arg1, arg2);
-	}
-
-	public Long addSendRoutingInfoForLCSRequest(int arg0, ISDNAddressString arg1, SubscriberIdentity arg2,
-			MAPExtensionContainer arg3) throws MAPException {
-		return this.wrappedDialog.addSendRoutingInfoForLCSRequest(arg0, arg1, arg2, arg3);
-	}
-
-	public void addSendRoutingInfoForLCSResponse(long arg0, SubscriberIdentity arg1, LCSLocationInfo arg2, MAPExtensionContainer arg3, GSNAddress arg4,
-			GSNAddress arg5, GSNAddress arg6, GSNAddress arg7) throws MAPException {
-		this.wrappedDialog.addSendRoutingInfoForLCSResponse(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
-	}
-
-	public Long addSubscriberLocationReportRequest(LCSEvent arg0, LCSClientID arg1, LCSLocationInfo arg2, ISDNAddressString arg3, IMSI arg4, IMEI arg5,
-			ISDNAddressString arg6, ISDNAddressString arg7, ExtGeographicalInformation arg8, Integer arg9, SLRArgExtensionContainer arg10,
-			AddGeographicalInformation arg11, DeferredmtlrData arg12, Integer arg13, PositioningDataInformation arg14, UtranPositioningDataInfo arg15,
-			CellGlobalIdOrServiceAreaIdOrLAI arg16, GSNAddress arg17, Integer arg18, boolean arg19, boolean arg20, AccuracyFulfilmentIndicator arg21,
-			VelocityEstimate arg22, Integer arg23, PeriodicLDRInfo arg24, boolean arg25, GeranGANSSpositioningData arg26, UtranGANSSpositioningData arg27,
-			ServingNodeAddress arg28) throws MAPException {
-		return this.wrappedDialog.addSubscriberLocationReportRequest(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13,
-				arg14, arg15, arg16, arg17, arg18, arg19, arg20, arg21, arg22, arg23, arg24, arg25, arg26, arg27, arg28);
-	}
-
-	public Long addSubscriberLocationReportRequest(int arg0, LCSEvent arg1, LCSClientID arg2, LCSLocationInfo arg3, ISDNAddressString arg4, IMSI arg5,
-			IMEI arg6, ISDNAddressString arg7, ISDNAddressString arg8, ExtGeographicalInformation arg9, Integer arg10, SLRArgExtensionContainer arg11,
-			AddGeographicalInformation arg12, DeferredmtlrData arg13, Integer arg14, PositioningDataInformation arg15, UtranPositioningDataInfo arg16,
-			CellGlobalIdOrServiceAreaIdOrLAI arg17, GSNAddress arg18, Integer arg19, boolean arg20, boolean arg21, AccuracyFulfilmentIndicator arg22,
-			VelocityEstimate arg23, Integer arg24, PeriodicLDRInfo arg25, boolean arg26, GeranGANSSpositioningData arg27, UtranGANSSpositioningData arg28,
-			ServingNodeAddress arg29) throws MAPException {
-		return this.wrappedDialog.addSubscriberLocationReportRequest(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13,
-				arg14, arg15, arg16, arg17, arg18, arg19, arg20, arg21, arg22, arg23, arg24, arg25, arg26, arg27, arg28, arg29);
-	}
-
-	public void addSubscriberLocationReportResponse(long arg0, ISDNAddressString arg1, ISDNAddressString arg2,
-			MAPExtensionContainer arg3) throws MAPException {
-		this.wrappedDialog.addSubscriberLocationReportResponse(arg0, arg1, arg2, arg3);
-	}
-
-	@Override
-	public String toString() {
-		return "MAPDialogLsmWrapper [wrappedDialog=" + wrappedDialog + "]";
-	}
-
-    @Override
-    public Boolean isDoNotSendProtcolVersion() {
-        return this.wrappedDialog.isDoNotSendProtcolVersion();
+    public MAPDialogLsmWrapper(MAPDialogLsm wrappedDialog, MAPDialogActivityHandle activityHandle, MAPResourceAdaptor ra) {
+        super(wrappedDialog, activityHandle, ra);
     }
 
     @Override
-    public void setDoNotSendProtocolVersion(Boolean isSendProtocolVersion) {
-        this.wrappedDialog.setDoNotSendProtocolVersion(isSendProtocolVersion);
+    public MAPDialogLsm getWrappedDialog() {
+        return this.wrappedDialog;
     }
 
+    public Long addProvideSubscriberLocationRequest(LocationType locationType, ISDNAddressString mlcNumber, LCSClientID lcsClientID, boolean privacyOverride,
+                                                    IMSI imsi, ISDNAddressString msisdn, LMSI lmsi, IMEI imei, LCSPriority lcsPriority, LCSQoS lcsQoS,
+                                                    MAPExtensionContainer mapExtensionContainer, SupportedGADShapes supportedGADShapes,
+                                                    Integer lcsReferenceNumber, Integer lcsServiceTypeID, LCSCodeword lcsCodeword,
+                                                    LCSPrivacyCheck lcsPrivacyCheck, AreaEventInfo areaEventInfo, GSNAddress hgmlcAddress,
+                                                    boolean moLrShortCircuitIndicator, PeriodicLDRInfo periodicLDRInfo,
+                                                    ReportingPLMNList reportingPLMNList) throws MAPException {
+        return this.wrappedDialog.addProvideSubscriberLocationRequest(locationType, mlcNumber, lcsClientID, privacyOverride, imsi, msisdn, lmsi, imei,
+            lcsPriority, lcsQoS, mapExtensionContainer, supportedGADShapes, lcsReferenceNumber, lcsServiceTypeID, lcsCodeword, lcsPrivacyCheck, areaEventInfo,
+            hgmlcAddress, moLrShortCircuitIndicator, periodicLDRInfo, reportingPLMNList);
+    }
+
+    public Long addProvideSubscriberLocationRequest(int arg0, LocationType locationType, ISDNAddressString mlcNumber, LCSClientID lcsClientID, boolean privacyOverride,
+                                                    IMSI imsi, ISDNAddressString msisdn, LMSI lmsi, IMEI imei, LCSPriority lcsPriority, LCSQoS lcsQoS,
+                                                    MAPExtensionContainer mapExtensionContainer, SupportedGADShapes supportedGADShapes,
+                                                    Integer lcsReferenceNumber, Integer lcsServiceTypeID, LCSCodeword lcsCodeword,
+                                                    LCSPrivacyCheck lcsPrivacyCheck, AreaEventInfo areaEventInfo, GSNAddress hgmlcAddress,
+                                                    boolean moLrShortCircuitIndicator, PeriodicLDRInfo periodicLDRInfo,
+                                                    ReportingPLMNList reportingPLMNList) throws MAPException {
+        return this.wrappedDialog.addProvideSubscriberLocationRequest(arg0, locationType, mlcNumber, lcsClientID, privacyOverride, imsi, msisdn, lmsi, imei,
+            lcsPriority, lcsQoS, mapExtensionContainer, supportedGADShapes, lcsReferenceNumber, lcsServiceTypeID, lcsCodeword, lcsPrivacyCheck, areaEventInfo,
+            hgmlcAddress, moLrShortCircuitIndicator, periodicLDRInfo, reportingPLMNList);
+    }
+
+    public void addProvideSubscriberLocationResponse(long arg0, ExtGeographicalInformation locationEstimate, PositioningDataInformation geranPositioningData,
+                                                     UtranPositioningDataInfo utranPositioningData, Integer ageOfLocationEstimate,
+                                                     AddGeographicalInformation additionalLocationEstimate, MAPExtensionContainer mapExtensionContainer,
+                                                     boolean deferredMTLRResponseIndicator, CellGlobalIdOrServiceAreaIdOrLAI cellIdOrSaiOrLai,
+                                                     boolean saiPresent, AccuracyFulfilmentIndicator accuracyFulfilmentIndicator,
+                                                     VelocityEstimate velocityEstimate, boolean moLrShortCircuitIndicator,
+                                                     GeranGANSSpositioningData geranGANSSpositioningData, UtranGANSSpositioningData utranGANSSpositioningData,
+                                                     ServingNodeAddress targetServingNodeForHandover) throws MAPException {
+        this.wrappedDialog.addProvideSubscriberLocationResponse(arg0, locationEstimate, geranPositioningData, utranPositioningData, ageOfLocationEstimate,
+            additionalLocationEstimate, mapExtensionContainer, deferredMTLRResponseIndicator, cellIdOrSaiOrLai, saiPresent, accuracyFulfilmentIndicator,
+            velocityEstimate, moLrShortCircuitIndicator, geranGANSSpositioningData, utranGANSSpositioningData, targetServingNodeForHandover);
+    }
+
+    public Long addSendRoutingInfoForLCSRequest(ISDNAddressString mlcNumber, SubscriberIdentity subscriberIdentity,
+                                                MAPExtensionContainer mapExtensionContainer) throws MAPException {
+        return this.wrappedDialog.addSendRoutingInfoForLCSRequest(mlcNumber, subscriberIdentity, mapExtensionContainer);
+    }
+
+    public Long addSendRoutingInfoForLCSRequest(int arg0, ISDNAddressString mlcNumber, SubscriberIdentity subscriberIdentity,
+                                                MAPExtensionContainer mapExtensionContainer) throws MAPException {
+        return this.wrappedDialog.addSendRoutingInfoForLCSRequest(arg0, mlcNumber, subscriberIdentity, mapExtensionContainer);
+    }
+
+    public void addSendRoutingInfoForLCSResponse(long arg0, SubscriberIdentity subscriberIdentity, LCSLocationInfo lcsLocationInfo,
+                                                 MAPExtensionContainer mapExtensionContainer, GSNAddress vgmlcAddress,
+                                                 GSNAddress hGmlcAddress, GSNAddress pprAddress, GSNAddress additionalVGmlcAddress) throws MAPException {
+        this.wrappedDialog.addSendRoutingInfoForLCSResponse(arg0, subscriberIdentity, lcsLocationInfo, mapExtensionContainer, vgmlcAddress,
+            hGmlcAddress, pprAddress, additionalVGmlcAddress);
+    }
+
+    public Long addSubscriberLocationReportRequest(LCSEvent lcsEvent, LCSClientID lcsClientID, LCSLocationInfo lcsLocationInfo, ISDNAddressString msisdn,
+                                                   IMSI imsi, IMEI imei, ISDNAddressString naEsrd, ISDNAddressString naEsrk,
+                                                   ExtGeographicalInformation locationEstimate, Integer ageOfLocationEstimate,
+                                                   SLRArgExtensionContainer slrArgExtensionContainer, AddGeographicalInformation addLocationEstimate,
+                                                   DeferredmtlrData deferredMTlrData, Integer lcsReferenceNumber,
+                                                   PositioningDataInformation geranPositioningData, UtranPositioningDataInfo utranPositioningData,
+                                                   CellGlobalIdOrServiceAreaIdOrLAI cellIdOrSaiOrLai, GSNAddress hgmlcAddress, Integer lcsServiceTypeID,
+                                                   boolean saiPresent, boolean pseudonymIndicator, AccuracyFulfilmentIndicator accuracyFulfilmentIndicator,
+                                                   VelocityEstimate velocityEstimate, Integer sequenceNumber, PeriodicLDRInfo periodicLDRInfo,
+                                                   boolean moLrShortCircuitIndicator, GeranGANSSpositioningData geranGANSSpositioningData,
+                                                   UtranGANSSpositioningData utranGANSSpositioningData, ServingNodeAddress targetServingNodeForHandover) throws MAPException {
+        return this.wrappedDialog.addSubscriberLocationReportRequest(lcsEvent, lcsClientID, lcsLocationInfo, msisdn, imsi, imei, naEsrd, naEsrk,
+            locationEstimate, ageOfLocationEstimate, slrArgExtensionContainer, addLocationEstimate, deferredMTlrData, lcsReferenceNumber,
+            geranPositioningData, utranPositioningData, cellIdOrSaiOrLai, hgmlcAddress, lcsServiceTypeID, saiPresent, pseudonymIndicator,
+            accuracyFulfilmentIndicator, velocityEstimate, sequenceNumber, periodicLDRInfo, moLrShortCircuitIndicator, geranGANSSpositioningData,
+            utranGANSSpositioningData, targetServingNodeForHandover);
+    }
+
+    public Long addSubscriberLocationReportRequest(int arg0, LCSEvent lcsEvent, LCSClientID lcsClientID, LCSLocationInfo lcsLocationInfo, ISDNAddressString msisdn,
+                                                   IMSI imsi, IMEI imei, ISDNAddressString naEsrd, ISDNAddressString naEsrk,
+                                                   ExtGeographicalInformation locationEstimate, Integer ageOfLocationEstimate,
+                                                   SLRArgExtensionContainer slrArgExtensionContainer, AddGeographicalInformation addLocationEstimate,
+                                                   DeferredmtlrData deferredMTlrData, Integer lcsReferenceNumber,
+                                                   PositioningDataInformation geranPositioningData, UtranPositioningDataInfo utranPositioningData,
+                                                   CellGlobalIdOrServiceAreaIdOrLAI cellIdOrSaiOrLai, GSNAddress hgmlcAddress, Integer lcsServiceTypeID,
+                                                   boolean saiPresent, boolean pseudonymIndicator, AccuracyFulfilmentIndicator accuracyFulfilmentIndicator,
+                                                   VelocityEstimate velocityEstimate, Integer sequenceNumber, PeriodicLDRInfo periodicLDRInfo,
+                                                   boolean moLrShortCircuitIndicator, GeranGANSSpositioningData geranGANSSpositioningData,
+                                                   UtranGANSSpositioningData utranGANSSpositioningData, ServingNodeAddress targetServingNodeForHandover) throws MAPException {
+        return this.wrappedDialog.addSubscriberLocationReportRequest(arg0, lcsEvent, lcsClientID, lcsLocationInfo, msisdn, imsi, imei, naEsrd, naEsrk,
+            locationEstimate, ageOfLocationEstimate, slrArgExtensionContainer, addLocationEstimate, deferredMTlrData, lcsReferenceNumber,
+            geranPositioningData, utranPositioningData, cellIdOrSaiOrLai, hgmlcAddress, lcsServiceTypeID, saiPresent, pseudonymIndicator,
+            accuracyFulfilmentIndicator, velocityEstimate, sequenceNumber, periodicLDRInfo, moLrShortCircuitIndicator, geranGANSSpositioningData,
+            utranGANSSpositioningData, targetServingNodeForHandover);
+    }
+
+    public void addSubscriberLocationReportResponse(long arg0, ISDNAddressString naEsrd, ISDNAddressString naEsrk,
+                                                    MAPExtensionContainer mapExtensionContainer) throws MAPException {
+        this.wrappedDialog.addSubscriberLocationReportResponse(arg0, naEsrd, naEsrk, mapExtensionContainer);
+    }
+
+    @Override
+    public String toString() {
+        return "MAPDialogLsmWrapper [wrappedDialog=" + wrappedDialog + "]";
+    }
+
+    @Override
+    public int getShortTimer() {
+        return this.wrappedDialog.getShortTimer();
+    }
+
+    @Override
+    public int getMediumTimer() {
+        return this.wrappedDialog.getMediumTimer();
+    }
+
+    @Override
+    public int getLongTimer() {
+        return this.wrappedDialog.getLongTimer();
+    }
+
+    @Override
+    public Boolean isDoNotSendProtocolVersion() {
+        return this.wrappedDialog.isDoNotSendProtocolVersion();
+    }
+
+    @Override
+    public void setDoNotSendProtocolVersion(Boolean aBoolean) {
+        this.wrappedDialog.setDoNotSendProtocolVersion(aBoolean);
+    }
+
+    @Override
+    public long getIdleTaskTimeout() {
+        return this.wrappedDialog.getIdleTaskTimeout();
+    }
+
+    @Override
+    public void setIdleTaskTimeout(long l) {
+        this.wrappedDialog.setIdleTaskTimeout(l);
+    }
+
+    @Override
+    public long getStartTimeDialog() {
+        return this.wrappedDialog.getStartTimeDialog();
+    }
+
+    @Override
+    public void setExtensionContainer(MAPExtensionContainer mapExtensionContainer) {
+        this.wrappedDialog.setExtensionContainer(mapExtensionContainer);
+    }
 }

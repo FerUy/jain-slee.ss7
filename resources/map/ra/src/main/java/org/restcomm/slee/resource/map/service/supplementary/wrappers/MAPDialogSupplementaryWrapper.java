@@ -30,6 +30,7 @@ import org.restcomm.protocols.ss7.map.api.primitives.AddressString;
 import org.restcomm.protocols.ss7.map.api.primitives.AlertingPattern;
 import org.restcomm.protocols.ss7.map.api.primitives.EMLPPPriority;
 import org.restcomm.protocols.ss7.map.api.primitives.ISDNAddressString;
+import org.restcomm.protocols.ss7.map.api.primitives.MAPExtensionContainer;
 import org.restcomm.protocols.ss7.map.api.primitives.USSDString;
 import org.restcomm.protocols.ss7.map.api.service.mobility.subscriberManagement.BasicServiceCode;
 import org.restcomm.protocols.ss7.map.api.service.supplementary.ForwardingFeature;
@@ -46,17 +47,15 @@ import org.restcomm.slee.resource.map.MAPResourceAdaptor;
 import org.restcomm.slee.resource.map.wrappers.MAPDialogWrapper;
 
 /**
- * 
  * @author amit bhayani
- *
  */
 public class MAPDialogSupplementaryWrapper extends MAPDialogWrapper<MAPDialogSupplementary> implements
-		MAPDialogSupplementary {
+        MAPDialogSupplementary {
 
-	public MAPDialogSupplementaryWrapper(MAPDialogSupplementary wrappedDialog, MAPDialogActivityHandle activityHandle,
-			MAPResourceAdaptor ra) {
-		super(wrappedDialog, activityHandle, ra);
-	}
+    public MAPDialogSupplementaryWrapper(MAPDialogSupplementary wrappedDialog, MAPDialogActivityHandle activityHandle,
+                                         MAPResourceAdaptor ra) {
+        super(wrappedDialog, activityHandle, ra);
+    }
 
     public MAPDialogSupplementary getWrappedDialog() {
         return this.wrappedDialog;
@@ -67,59 +66,59 @@ public class MAPDialogSupplementaryWrapper extends MAPDialogWrapper<MAPDialogSup
         return "MAPDialogSupplementaryWrapper [wrappedDialog=" + wrappedDialog + "]";
     }
 
-	public Long addProcessUnstructuredSSRequest(CBSDataCodingScheme arg0, USSDString arg1, AlertingPattern arg2, ISDNAddressString arg3)
-			throws MAPException {
-		return this.wrappedDialog.addProcessUnstructuredSSRequest(arg0, arg1, arg2, arg3);
-	}
+    public Long addProcessUnstructuredSSRequest(CBSDataCodingScheme arg0, USSDString arg1, AlertingPattern arg2, ISDNAddressString arg3)
+            throws MAPException {
+        return this.wrappedDialog.addProcessUnstructuredSSRequest(arg0, arg1, arg2, arg3);
+    }
 
-	public Long addProcessUnstructuredSSRequest(int arg0, CBSDataCodingScheme arg1, USSDString arg2, AlertingPattern arg3,
-			ISDNAddressString arg4) throws MAPException {
-		return this.wrappedDialog.addProcessUnstructuredSSRequest(arg0, arg1, arg2, arg3, arg4);
-	}
+    public Long addProcessUnstructuredSSRequest(int arg0, CBSDataCodingScheme arg1, USSDString arg2, AlertingPattern arg3,
+                                                ISDNAddressString arg4) throws MAPException {
+        return this.wrappedDialog.addProcessUnstructuredSSRequest(arg0, arg1, arg2, arg3, arg4);
+    }
 
-	public void addProcessUnstructuredSSResponse(long arg0, CBSDataCodingScheme arg1, USSDString arg2) throws MAPException {
-		this.wrappedDialog.addProcessUnstructuredSSResponse(arg0, arg1, arg2);
-	}
+    public void addProcessUnstructuredSSResponse(long arg0, CBSDataCodingScheme arg1, USSDString arg2) throws MAPException {
+        this.wrappedDialog.addProcessUnstructuredSSResponse(arg0, arg1, arg2);
+    }
 
-	public Long addUnstructuredSSNotifyRequest(CBSDataCodingScheme arg0, USSDString arg1, AlertingPattern arg2, ISDNAddressString arg3)
-			throws MAPException {
-		return this.wrappedDialog.addUnstructuredSSNotifyRequest(arg0, arg1, arg2, arg3);
-	}
+    public Long addUnstructuredSSNotifyRequest(CBSDataCodingScheme arg0, USSDString arg1, AlertingPattern arg2, ISDNAddressString arg3)
+            throws MAPException {
+        return this.wrappedDialog.addUnstructuredSSNotifyRequest(arg0, arg1, arg2, arg3);
+    }
 
-	public Long addUnstructuredSSNotifyRequest(int arg0, CBSDataCodingScheme arg1, USSDString arg2, AlertingPattern arg3,
-			ISDNAddressString arg4) throws MAPException {
-		return this.wrappedDialog.addUnstructuredSSNotifyRequest(arg0, arg1, arg2, arg3, arg4);
-	}
-	
-	public void addUnstructuredSSNotifyResponse(long invokeId) throws MAPException{
-		this.wrappedDialog.addUnstructuredSSNotifyResponse(invokeId);
-	}
+    public Long addUnstructuredSSNotifyRequest(int arg0, CBSDataCodingScheme arg1, USSDString arg2, AlertingPattern arg3,
+                                               ISDNAddressString arg4) throws MAPException {
+        return this.wrappedDialog.addUnstructuredSSNotifyRequest(arg0, arg1, arg2, arg3, arg4);
+    }
 
-	public Long addUnstructuredSSRequest(CBSDataCodingScheme arg0, USSDString arg1, AlertingPattern arg2, ISDNAddressString arg3)
-			throws MAPException {
-		return this.wrappedDialog.addUnstructuredSSRequest(arg0, arg1, arg2, arg3);
-	}
+    public void addUnstructuredSSNotifyResponse(long invokeId) throws MAPException {
+        this.wrappedDialog.addUnstructuredSSNotifyResponse(invokeId);
+    }
 
-	public Long addUnstructuredSSRequest(int arg0, CBSDataCodingScheme arg1, USSDString arg2, AlertingPattern arg3,
-			ISDNAddressString arg4) throws MAPException {
-		return this.wrappedDialog.addUnstructuredSSRequest(arg0, arg1, arg2, arg3, arg4);
-	}
+    public Long addUnstructuredSSRequest(CBSDataCodingScheme arg0, USSDString arg1, AlertingPattern arg2, ISDNAddressString arg3)
+            throws MAPException {
+        return this.wrappedDialog.addUnstructuredSSRequest(arg0, arg1, arg2, arg3);
+    }
 
-	public void addUnstructuredSSResponse(long arg0, CBSDataCodingScheme arg1, USSDString arg2) throws MAPException {
-		this.wrappedDialog.addUnstructuredSSResponse(arg0, arg1, arg2);
-	}
+    public Long addUnstructuredSSRequest(int arg0, CBSDataCodingScheme arg1, USSDString arg2, AlertingPattern arg3,
+                                         ISDNAddressString arg4) throws MAPException {
+        return this.wrappedDialog.addUnstructuredSSRequest(arg0, arg1, arg2, arg3, arg4);
+    }
+
+    public void addUnstructuredSSResponse(long arg0, CBSDataCodingScheme arg1, USSDString arg2) throws MAPException {
+        this.wrappedDialog.addUnstructuredSSResponse(arg0, arg1, arg2);
+    }
 
     @Override
     public Long addRegisterSSRequest(SSCode ssCode, BasicServiceCode basicService, AddressString forwardedToNumber, ISDNAddressString forwardedToSubaddress,
-            Integer noReplyConditionTime, EMLPPPriority defaultPriority, Integer nbrUser, ISDNAddressString longFTNSupported) throws MAPException {
+                                     Integer noReplyConditionTime, EMLPPPriority defaultPriority, Integer nbrUser, ISDNAddressString longFTNSupported) throws MAPException {
         return this.wrappedDialog.addRegisterSSRequest(ssCode, basicService, forwardedToNumber, forwardedToSubaddress, noReplyConditionTime, defaultPriority,
                 nbrUser, longFTNSupported);
     }
 
     @Override
     public Long addRegisterSSRequest(int customInvokeTimeout, SSCode ssCode, BasicServiceCode basicService, AddressString forwardedToNumber,
-            ISDNAddressString forwardedToSubaddress, Integer noReplyConditionTime, EMLPPPriority defaultPriority, Integer nbrUser,
-            ISDNAddressString longFTNSupported) throws MAPException {
+                                     ISDNAddressString forwardedToSubaddress, Integer noReplyConditionTime, EMLPPPriority defaultPriority, Integer nbrUser,
+                                     ISDNAddressString longFTNSupported) throws MAPException {
         return this.wrappedDialog.addRegisterSSRequest(customInvokeTimeout, ssCode, basicService, forwardedToNumber, forwardedToSubaddress,
                 noReplyConditionTime, defaultPriority, nbrUser, longFTNSupported);
     }
@@ -235,13 +234,48 @@ public class MAPDialogSupplementaryWrapper extends MAPDialogWrapper<MAPDialogSup
     }
 
     @Override
-    public Boolean isDoNotSendProtcolVersion() {
-        return this.wrappedDialog.isDoNotSendProtcolVersion();
+    public int getShortTimer() {
+        return this.wrappedDialog.getShortTimer();
     }
 
     @Override
-    public void setDoNotSendProtocolVersion(Boolean isSendProtocolVersion) {
-        this.wrappedDialog.setDoNotSendProtocolVersion(isSendProtocolVersion);
+    public int getMediumTimer() {
+        return this.wrappedDialog.getMediumTimer();
+    }
+
+    @Override
+    public int getLongTimer() {
+        return this.wrappedDialog.getLongTimer();
+    }
+
+    @Override
+    public Boolean isDoNotSendProtocolVersion() {
+        return this.wrappedDialog.isDoNotSendProtocolVersion();
+    }
+
+    @Override
+    public void setDoNotSendProtocolVersion(Boolean aBoolean) {
+        this.wrappedDialog.setDoNotSendProtocolVersion(aBoolean);
+    }
+
+    @Override
+    public long getIdleTaskTimeout() {
+        return this.wrappedDialog.getIdleTaskTimeout();
+    }
+
+    @Override
+    public void setIdleTaskTimeout(long l) {
+        this.wrappedDialog.setIdleTaskTimeout(l);
+    }
+
+    @Override
+    public long getStartTimeDialog() {
+        return this.wrappedDialog.getStartTimeDialog();
+    }
+
+    @Override
+    public void setExtensionContainer(MAPExtensionContainer mapExtensionContainer) {
+        this.wrappedDialog.setExtensionContainer(mapExtensionContainer);
     }
 
 }

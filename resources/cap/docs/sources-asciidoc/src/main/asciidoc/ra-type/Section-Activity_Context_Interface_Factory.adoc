@@ -7,7 +7,7 @@ The interface of the {this-ra} resource adaptor type specific Activity Context I
 [source,java]
 ----
 
-package org.mobicents.slee.resource.cap;
+package org.restcomm.slee.resource.cap;
 
 import javax.slee.ActivityContextInterface;
 import javax.slee.FactoryException;

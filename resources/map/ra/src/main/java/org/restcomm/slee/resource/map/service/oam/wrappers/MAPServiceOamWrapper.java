@@ -45,14 +45,15 @@ public class MAPServiceOamWrapper implements MAPServiceOam {
 	protected MAPProviderWrapper mapProviderWrapper;
 
 	/**
+	 * @param mapProviderWrapper
 	 * @param mapServiceOam
 	 */
-	public MAPServiceOamWrapper(MAPProviderWrapper mapProviderWrapper, MAPServiceOam mapOam) {
-		this.wrappedOam = mapOam;
+	public MAPServiceOamWrapper(MAPProviderWrapper mapProviderWrapper, MAPServiceOam mapServiceOam) {
+		this.wrappedOam = mapServiceOam;
 		this.mapProviderWrapper = mapProviderWrapper;
 	}
 
-	public void acivate() {
+	public void activate() {
 		throw new UnsupportedOperationException();
 	}
 

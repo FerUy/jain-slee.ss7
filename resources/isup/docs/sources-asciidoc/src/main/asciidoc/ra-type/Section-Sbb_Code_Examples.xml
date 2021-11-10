@@ -15,39 +15,39 @@
 	<programlisting language="java">
 public abstract class IdpSbb extends MissCallAlertBaseSbb implements Idp {
 
-	public void onDIALOG_DELIMITER(org.mobicents.slee.resource.cap.events.DialogDelimiter event,
+	public void onDIALOG_DELIMITER(org.restcomm.slee.resource.cap.events.DialogDelimiter event,
 			ActivityContextInterface aci) {
 	}
 
-	public void onDIALOG_REQUEST(org.mobicents.slee.resource.cap.events.DialogRequest event,
+	public void onDIALOG_REQUEST(org.restcomm.slee.resource.cap.events.DialogRequest event,
 			ActivityContextInterface aci) {
 	}
 
-	public void onDIALOG_ACCEPT(org.mobicents.slee.resource.cap.events.DialogAccept event,
+	public void onDIALOG_ACCEPT(org.restcomm.slee.resource.cap.events.DialogAccept event,
 			ActivityContextInterface aci) {
 	}
 
-	public void onDIALOG_USERABORT(org.mobicents.slee.resource.cap.events.DialogUserAbort event,
+	public void onDIALOG_USERABORT(org.restcomm.slee.resource.cap.events.DialogUserAbort event,
 			ActivityContextInterface aci) {
 	}
 
-	public void onDIALOG_PROVIDERABORT(org.mobicents.slee.resource.cap.events.DialogProviderAbort event,
+	public void onDIALOG_PROVIDERABORT(org.restcomm.slee.resource.cap.events.DialogProviderAbort event,
 			ActivityContextInterface aci) {
 	}
 
-	public void onDIALOG_CLOSE(org.mobicents.slee.resource.cap.events.DialogClose event,
+	public void onDIALOG_CLOSE(org.restcomm.slee.resource.cap.events.DialogClose event,
 			ActivityContextInterface aci) {
 	}
 
-	public void onDIALOG_NOTICE(org.mobicents.slee.resource.cap.events.DialogNotice event,
+	public void onDIALOG_NOTICE(org.restcomm.slee.resource.cap.events.DialogNotice event,
 			ActivityContextInterface aci) {
 	}
 
-	public void onDIALOG_TIMEOUT(org.mobicents.slee.resource.cap.events.DialogTimeout event,
+	public void onDIALOG_TIMEOUT(org.restcomm.slee.resource.cap.events.DialogTimeout event,
 			ActivityContextInterface aci) {
 	}
 
-	public void onDIALOG_RELEASE(org.mobicents.slee.resource.cap.events.DialogRelease event,
+	public void onDIALOG_RELEASE(org.restcomm.slee.resource.cap.events.DialogRelease event,
 			ActivityContextInterface aci) {
 	}
 
@@ -79,15 +79,15 @@ public abstract class IdpSbb extends MissCallAlertBaseSbb implements Idp {
 		}
 	}
 
-	public void onINVOKE_TIMEOUT(org.mobicents.slee.resource.cap.events.InvokeTimeout event,
+	public void onINVOKE_TIMEOUT(org.restcomm.slee.resource.cap.events.InvokeTimeout event,
 			ActivityContextInterface aci) {
 	}
 
-	public void onERROR_COMPONENT(org.mobicents.slee.resource.cap.events.ErrorComponent event,
+	public void onERROR_COMPONENT(org.restcomm.slee.resource.cap.events.ErrorComponent event,
 			ActivityContextInterface aci) {
 	}
 
-	public void onREJECT_COMPONENT(org.mobicents.slee.resource.cap.events.RejectComponent event,
+	public void onREJECT_COMPONENT(org.restcomm.slee.resource.cap.events.RejectComponent event,
 			ActivityContextInterface aci) {
 	}
 

@@ -31,7 +31,7 @@
 			   		<entry>mapJndi</entry>
 			   	    <entry>JNDI name of MAP stack</entry>
 			   	    <entry>java.lang.String</entry>
-			   	    <entry>java:/mobicents/ss7/map</entry>
+			   	    <entry>java:/restcomm/ss7/map</entry>
 			    </row>
 			</tbody>
 	 	</tgroup>

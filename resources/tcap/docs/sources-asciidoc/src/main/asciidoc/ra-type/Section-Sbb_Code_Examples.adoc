@@ -7,10 +7,10 @@ The following code shows complete flow of application receiving the CAP Dialog r
 [source,java]
 ----
 
-package org.mobicents.example;
+package org.restcomm.example;
 
 import javax.slee.*;
-import org.mobicents.slee.*;
+import org.restcomm.slee.*;
 
 public abstract class TCAPExampleSbb implements Sbb, TCAPExample {
 
@@ -65,32 +65,32 @@ public abstract class TCAPExampleSbb implements Sbb, TCAPExample {
 	}
 
 	public void onCOMPONENT_INVOKE(
-		org.mobicents.slee.resource.tcap.events.InvokeEvent event,
+		org.restcomm.slee.resource.tcap.events.InvokeEvent event,
 		ActivityContextInterface aci/*, EventContext eventContext*/) {
 	}
 
 	public void onCOMPONENT_INVOKE_TIMEOUT(
-		org.mobicents.slee.resource.tcap.events.InvokeEvent event,
+		org.restcomm.slee.resource.tcap.events.InvokeEvent event,
 		ActivityContextInterface aci/*, EventContext eventContext*/) {
 	}
 
 	public void onCOMPONENT_REJECT(
-		org.mobicents.slee.resource.tcap.events.RejectEvent event,
+		org.restcomm.slee.resource.tcap.events.RejectEvent event,
 		ActivityContextInterface aci/*, EventContext eventContext*/) {
 	}
 
 	public void onCOMPONENT_RETURNRESULT(
-		org.mobicents.slee.resource.tcap.events.ReturnResultEvent event,
+		org.restcomm.slee.resource.tcap.events.ReturnResultEvent event,
 		ActivityContextInterface aci/*, EventContext eventContext*/) {
 	}
 
 	public void onCOMPONENT_RETURNRESULT_LAST(
-		org.mobicents.slee.resource.tcap.events.ReturnResultLastEvent event,
+		org.restcomm.slee.resource.tcap.events.ReturnResultLastEvent event,
 		ActivityContextInterface aci/*, EventContext eventContext*/) {
 	}
 
 	public void onCOMPONENT_RETURNERROR(
-		org.mobicents.slee.resource.tcap.events.ReturnErrorEvent event,
+		org.restcomm.slee.resource.tcap.events.ReturnErrorEvent event,
 		ActivityContextInterface aci/*, EventContext eventContext*/) {
 	}
 

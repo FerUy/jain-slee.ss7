@@ -208,8 +208,8 @@ public abstract class MAPDialogWrapper<T extends MAPDialog> implements MAPDialog
 		this.wrappedDialog.sendReturnResultLastComponent(arg0);
 	}
 
-	public void setExtentionContainer(MAPExtensionContainer arg0) {
-		this.wrappedDialog.setExtentionContainer(arg0);
+	public void setExtensionContainer(MAPExtensionContainer arg0) {
+		this.wrappedDialog.setExtensionContainer(arg0);
 	}
 
 	public void setUserObject(Object arg0) {
@@ -271,7 +271,7 @@ public abstract class MAPDialogWrapper<T extends MAPDialog> implements MAPDialog
 	public MAPDialogActivityHandle getActivityHandle() {
 		return activityHandle;
 	}
-	
+
 	public void clear() {
 		//TODO Any more cleaning here?
 		if (this.activityHandle != null) {
@@ -289,7 +289,6 @@ public abstract class MAPDialogWrapper<T extends MAPDialog> implements MAPDialog
 		return ra;
 	}
 
-	
 	public abstract T getWrappedDialog();
 	
 }

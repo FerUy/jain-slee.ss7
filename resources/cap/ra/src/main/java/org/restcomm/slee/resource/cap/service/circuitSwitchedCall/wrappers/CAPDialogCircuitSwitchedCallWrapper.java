@@ -189,10 +189,10 @@ public class CAPDialogCircuitSwitchedCallWrapper extends CAPDialogWrapper<CAPDia
 
 	@Override
 	public Long addConnectRequest(DestinationRoutingAddress destinationRoutingAddress, AlertingPatternCap alertingPattern,
-			OriginalCalledNumberCap originalCalledPartyID, CAPExtensions extensions, Carrier carrier, CallingPartysCategoryInap callingPartysCategory,
-			RedirectingPartyIDCap redirectingPartyID, RedirectionInformationInap redirectionInformation, ArrayList<GenericNumberCap> genericNumbers,
-			ServiceInteractionIndicatorsTwo serviceInteractionIndicatorsTwo, LocationNumberCap chargeNumber, LegID legToBeConnected, CUGInterlock cugInterlock,
-			boolean cugOutgoingAccess, boolean suppressionOfAnnouncement, boolean ocsIApplicable, NAOliInfo naoliInfo, boolean borInterrogationRequested, boolean suppressNCSI)
+								  OriginalCalledNumberCap originalCalledPartyID, CAPExtensions extensions, Carrier carrier, CallingPartysCategoryInap callingPartysCategory,
+								  RedirectingPartyIDCap redirectingPartyID, RedirectionInformationInap redirectionInformation, ArrayList<GenericNumberCap> genericNumbers,
+								  ServiceInteractionIndicatorsTwo serviceInteractionIndicatorsTwo, LocationNumberCap chargeNumber, LegID legToBeConnected, CUGInterlock cugInterlock,
+								  boolean cugOutgoingAccess, boolean suppressionOfAnnouncement, boolean ocsIApplicable, NAOliInfo naoliInfo, boolean borInterrogationRequested, boolean suppressNCSI)
 			throws CAPException {
 		return this.wrappedDialog.addConnectRequest(destinationRoutingAddress, alertingPattern, originalCalledPartyID, extensions, carrier,
 				callingPartysCategory, redirectingPartyID, redirectionInformation, genericNumbers, serviceInteractionIndicatorsTwo, chargeNumber,
@@ -201,10 +201,10 @@ public class CAPDialogCircuitSwitchedCallWrapper extends CAPDialogWrapper<CAPDia
 
 	@Override
 	public Long addConnectRequest(int customInvokeTimeout, DestinationRoutingAddress destinationRoutingAddress, AlertingPatternCap alertingPattern,
-			OriginalCalledNumberCap originalCalledPartyID, CAPExtensions extensions, Carrier carrier, CallingPartysCategoryInap callingPartysCategory,
-			RedirectingPartyIDCap redirectingPartyID, RedirectionInformationInap redirectionInformation, ArrayList<GenericNumberCap> genericNumbers,
-			ServiceInteractionIndicatorsTwo serviceInteractionIndicatorsTwo, LocationNumberCap chargeNumber, LegID legToBeConnected, CUGInterlock cugInterlock,
-			boolean cugOutgoingAccess, boolean suppressionOfAnnouncement, boolean ocsIApplicable, NAOliInfo naoliInfo, boolean borInterrogationRequested, boolean suppressNCSI)
+								  OriginalCalledNumberCap originalCalledPartyID, CAPExtensions extensions, Carrier carrier, CallingPartysCategoryInap callingPartysCategory,
+								  RedirectingPartyIDCap redirectingPartyID, RedirectionInformationInap redirectionInformation, ArrayList<GenericNumberCap> genericNumbers,
+								  ServiceInteractionIndicatorsTwo serviceInteractionIndicatorsTwo, LocationNumberCap chargeNumber, LegID legToBeConnected, CUGInterlock cugInterlock,
+								  boolean cugOutgoingAccess, boolean suppressionOfAnnouncement, boolean ocsIApplicable, NAOliInfo naoliInfo, boolean borInterrogationRequested, boolean suppressNCSI)
 			throws CAPException {
 		return this.wrappedDialog.addConnectRequest(customInvokeTimeout, destinationRoutingAddress, alertingPattern, originalCalledPartyID, extensions,
 				carrier, callingPartysCategory, redirectingPartyID, redirectionInformation, genericNumbers, serviceInteractionIndicatorsTwo, chargeNumber,
@@ -526,22 +526,6 @@ public class CAPDialogCircuitSwitchedCallWrapper extends CAPDialogWrapper<CAPDia
     }
 
     @Override
-    public Long addSplitLegRequest(LegID legIDToSplit, Integer newCallSegmentId, CAPExtensions extensions) throws CAPException {
-        return this.wrappedDialog.addSplitLegRequest(legIDToSplit, newCallSegmentId, extensions);
-    }
-
-    @Override
-    public Long addSplitLegRequest(int customInvokeTimeout, LegID legIDToSplit, Integer newCallSegmentId,
-            CAPExtensions extensions) throws CAPException {
-        return this.wrappedDialog.addSplitLegRequest(customInvokeTimeout, legIDToSplit, newCallSegmentId, extensions);
-    }
-
-    @Override
-    public void addSplitLegResponse(long invokeId) throws CAPException {
-        this.wrappedDialog.addSplitLegResponse(invokeId);
-    }
-
-    @Override
     public Long addCollectInformationRequest() throws CAPException {
         return this.wrappedDialog.addCollectInformationRequest();
     }
@@ -551,7 +535,23 @@ public class CAPDialogCircuitSwitchedCallWrapper extends CAPDialogWrapper<CAPDia
         return this.wrappedDialog.addCollectInformationRequest(invokeId);
     }
 
-    @Override
+	@Override
+	public Long addSplitLegRequest(LegID legIDToSplit, Integer newCallSegmentId, CAPExtensions extensions) throws CAPException {
+		return this.wrappedDialog.addSplitLegRequest(legIDToSplit, newCallSegmentId, extensions);
+	}
+
+	@Override
+	public Long addSplitLegRequest(int customInvokeTimeout, LegID legIDToSplit, Integer newCallSegmentId,
+								   CAPExtensions extensions) throws CAPException {
+		return this.wrappedDialog.addSplitLegRequest(customInvokeTimeout, legIDToSplit, newCallSegmentId, extensions);
+	}
+
+	@Override
+	public void addSplitLegResponse(long invokeId) throws CAPException {
+		this.wrappedDialog.addSplitLegResponse(invokeId);
+	}
+
+	@Override
     public Long addCallGapRequest(GapCriteria gapCriteria, GapIndicators gapIndicators, ControlType controlType,
             GapTreatment gapTreatment, CAPExtensions capExtension) throws CAPException {
         return addCallGapRequest(gapCriteria, gapIndicators, controlType, gapTreatment, capExtension);
@@ -568,4 +568,38 @@ public class CAPDialogCircuitSwitchedCallWrapper extends CAPDialogWrapper<CAPDia
         return "CAPDialogCircuitSwitchedCallWrapper [wrappedDialog=" + wrappedDialog + "]";
     }
 
+	@Override
+	public int getTimerCircuitSwitchedCallControlShort() {
+		return this.wrappedDialog.getTimerCircuitSwitchedCallControlShort();
+	}
+
+	@Override
+	public int getTimerCircuitSwitchedCallControlMedium() {
+		return this.wrappedDialog.getTimerCircuitSwitchedCallControlMedium();
+	}
+
+	@Override
+	public int getTimerCircuitSwitchedCallControlLong() {
+		return this.wrappedDialog.getTimerCircuitSwitchedCallControlLong();
+	}
+
+	@Override
+	public int getTimerSmsShort() {
+		return this.wrappedDialog.getTimerSmsShort();
+	}
+
+	@Override
+	public int getTimerGprsShort() {
+		return this.wrappedDialog.getTimerGprsShort();
+	}
+
+	@Override
+	public long getIdleTaskTimeout() {
+		return this.wrappedDialog.getIdleTaskTimeout();
+	}
+
+	@Override
+	public void setIdleTaskTimeout(long l) {
+		this.wrappedDialog.setIdleTaskTimeout(l);
+	}
 }

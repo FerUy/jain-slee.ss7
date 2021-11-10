@@ -1,5 +1,6 @@
+
 /*
- * TeleStax, Open Source Cloud Communications  Copyright 2012. 
+ * TeleStax, Open Source Cloud Communications  Copyright 2012.
  * and individual contributors
  * by the @authors tag. See the copyright.txt in the distribution for a
  * full listing of individual contributors.
@@ -43,9 +44,7 @@ import org.restcomm.slee.resource.map.service.mobility.wrappers.MAPDialogMobilit
 import org.restcomm.slee.resource.map.service.mobility.wrappers.MobilityMessageWrapper;
 
 /**
- * 
  * @author sergey vetyutnev
- * 
  */
 public class AnyTimeSubscriptionInterrogationResponseWrapper extends
         MobilityMessageWrapper<AnyTimeSubscriptionInterrogationResponse> implements AnyTimeSubscriptionInterrogationResponse {
@@ -53,7 +52,7 @@ public class AnyTimeSubscriptionInterrogationResponseWrapper extends
     private static final String EVENT_TYPE_NAME = "ss7.map.service.mobility.subscriberinfo.ANY_TIME_SUBSCRIPTION_INTERROGATION_RESPONSE";
 
     public AnyTimeSubscriptionInterrogationResponseWrapper(MAPDialogMobilityWrapper mapDialogWrapper,
-            AnyTimeSubscriptionInterrogationResponse wrappedEvent) {
+                                                           AnyTimeSubscriptionInterrogationResponse wrappedEvent) {
         super(mapDialogWrapper, EVENT_TYPE_NAME, wrappedEvent);
     }
 

@@ -8,7 +8,7 @@ The interface of the TCAP resource adaptor type specific Activity Context Interf
 ----
 
 
-package org.mobicents.slee.resource.tcap;
+package org.restcomm.slee.resource.tcap;
 
 import javax.slee.ActivityContextInterface;
 import javax.slee.FactoryException;

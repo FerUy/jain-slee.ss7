@@ -23,9 +23,10 @@
 package org.restcomm.slee.resource.cap.wrappers;
 
 import javolution.util.FastMap;
-
 import org.restcomm.protocols.ss7.cap.api.CAPDialog;
 import org.restcomm.protocols.ss7.cap.api.CAPDialogListener;
+import org.restcomm.protocols.ss7.cap.api.CAPException;
+import org.restcomm.protocols.ss7.cap.api.CAPMessage;
 import org.restcomm.protocols.ss7.cap.api.CAPParameterFactory;
 import org.restcomm.protocols.ss7.cap.api.CAPProvider;
 import org.restcomm.protocols.ss7.cap.api.errors.CAPErrorMessageFactory;
@@ -36,6 +37,7 @@ import org.restcomm.protocols.ss7.inap.api.INAPParameterFactory;
 import org.restcomm.protocols.ss7.isup.ISUPParameterFactory;
 import org.restcomm.protocols.ss7.map.api.MAPParameterFactory;
 import org.restcomm.protocols.ss7.sccp.NetworkIdState;
+import org.restcomm.protocols.ss7.sccp.parameter.SccpAddress;
 import org.restcomm.slee.resource.cap.CAPDialogActivityHandle;
 import org.restcomm.slee.resource.cap.CAPResourceAdaptor;
 import org.restcomm.slee.resource.cap.service.circuitSwitchedCall.wrappers.CAPServiceCircuitSwitchedCallWrapper;
@@ -133,41 +135,43 @@ public class CAPProviderWrapper implements CAPProvider {
 		return wrappedCAPServiceSms;
 	}
 
-    @Override
-    public NetworkIdState getNetworkIdState(int networkId) {
-        if (this.wrappedProvider == null) {
-            throw new IllegalStateException("RA is has not been activated.");
-        }
-        return this.wrappedProvider.getNetworkIdState(networkId);
-    }
+	@Override
+	public FastMap<Integer, NetworkIdState> getNetworkIdStateList() {
+		if (this.wrappedProvider == null) {
+			throw new IllegalStateException("RA is has not been activated.");
+		}
+		return this.wrappedProvider.getNetworkIdStateList();
 
-    @Override
-    public FastMap<Integer, NetworkIdState> getNetworkIdStateList() {
-        if (this.wrappedProvider == null) {
-            throw new IllegalStateException("RA is has not been activated.");
-        }
-        return this.wrappedProvider.getNetworkIdStateList();
-    }
+	}
 
-    @Override
-    public void setUserPartCongestionLevel(String congObject, int level) {
-        this.wrappedProvider.setUserPartCongestionLevel(congObject, level);
-    }
+	@Override
+	public NetworkIdState getNetworkIdState(int networkId) {
+		if (this.wrappedProvider == null) {
+			throw new IllegalStateException("RA is has not been activated.");
+		}
+		return this.wrappedProvider.getNetworkIdState(networkId);
 
-    @Override
-    public int getMemoryCongestionLevel() {
-        return this.wrappedProvider.getMemoryCongestionLevel();
-    }
+	}
 
-    @Override
-    public int getExecutorCongestionLevel() {
-        return this.wrappedProvider.getExecutorCongestionLevel();
-    }
+	@Override
+	public void setUserPartCongestionLevel(String congObject, int level) {
+		this.wrappedProvider.setUserPartCongestionLevel(congObject, level);
+	}
 
-    @Override
-    public int getCumulativeCongestionLevel() {
-        return this.wrappedProvider.getCumulativeCongestionLevel();
-    }
+	@Override
+	public int getMemoryCongestionLevel() {
+		return this.wrappedProvider.getMemoryCongestionLevel();
+	}
+
+	@Override
+	public int getExecutorCongestionLevel() {
+		return this.wrappedProvider.getExecutorCongestionLevel();
+	}
+
+	@Override
+	public int getCumulativeCongestionLevel() {
+		return this.wrappedProvider.getCumulativeCongestionLevel();
+	}
 
 	public void setWrappedProvider(CAPProvider wrappedProvider) {
 		this.wrappedProvider = wrappedProvider;
@@ -185,5 +189,15 @@ public class CAPProviderWrapper implements CAPProvider {
     public int getCurrentDialogsCount() {
         return wrappedProvider.getCurrentDialogsCount();
     }
-}
 
+
+    public void relayCapMessage(int newServiceKey, CAPMessage capMessage) throws CAPException {
+        throw new UnsupportedOperationException();
+    }
+
+
+    public void relayCapMessage(int newServiceKey, SccpAddress origAddress, SccpAddress destAddress, CAPMessage capMessage)
+            throws CAPException {
+        throw new UnsupportedOperationException();
+    }
+}

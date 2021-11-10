@@ -55,9 +55,9 @@ public class MAPServiceSmsWrapper implements MAPServiceSms {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.restcomm.protocols.ss7.map.api.MAPServiceBase#acivate()
+	 * @see org.restcomm.protocols.ss7.map.api.MAPServiceBase#activate()
 	 */
-	public void acivate() {
+	public void activate() {
 		throw new UnsupportedOperationException();
 
 	}

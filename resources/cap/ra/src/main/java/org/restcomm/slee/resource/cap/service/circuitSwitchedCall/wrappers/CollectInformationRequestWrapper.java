@@ -40,5 +40,4 @@ public class CollectInformationRequestWrapper extends CircuitSwitchedCallMessage
     public String toString() {
         return "CollectInformationRequest [wrapped=" + this.wrappedEvent + "]";
     }
-
 }

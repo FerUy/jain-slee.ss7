@@ -49,6 +49,7 @@ import org.restcomm.protocols.ss7.map.api.service.lsm.VelocityEstimate;
 /**
  * @author baranowb
  * @author amit bhayani
+ * @author <a href="mailto:fernando.mendioroz@gmail.com"> Fernando Mendioroz </a>
  */
 public class SubscriberLocationReportRequestWrapper extends LsmMessageWrapper<SubscriberLocationReportRequest>
 		implements SubscriberLocationReportRequest {
@@ -176,10 +177,12 @@ public class SubscriberLocationReportRequestWrapper extends LsmMessageWrapper<Su
 		return this.wrappedEvent.getTargetServingNodeForHandover();
 	}
 
+	@Override
 	public LMSI getLMSI() {
 		return this.wrappedEvent.getLMSI();
 	}
 
+	@Override
 	public ReportingPLMNList getReportingPLMNList() {
 		return this.wrappedEvent.getReportingPLMNList();
 	}

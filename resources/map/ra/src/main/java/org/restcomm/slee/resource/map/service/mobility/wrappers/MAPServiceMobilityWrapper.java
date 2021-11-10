@@ -34,7 +34,7 @@ public class MAPServiceMobilityWrapper implements MAPServiceMobility {
 		return this.mapProviderWrapper;
 	}
 
-	public void acivate() {
+	public void activate() {
 		throw new UnsupportedOperationException();
 	}
 

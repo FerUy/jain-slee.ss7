@@ -29,18 +29,18 @@
 	</modules>
 
 	<properties>
-		<ss7.version>8.1.1-11</ss7.version> <!-- 8.0.0-SNAPSHOT 8.0.0-145 -->
-		<maven.du.plugin.version>4.0.2</maven.du.plugin.version>
-
-		<sctp.version>2.0.0-166</sctp.version>
+		<ss7.version>8.3.0-259</ss7.version>
+		<sctp.version>2.0.2-13</sctp.version>
 		<asn.version>2.2.0-143</asn.version>
 		<stream.version>1.0.0.FINAL</stream.version>
 		<javolution.version>5.5.1</javolution.version>
-		<restcomm.slee.ext.version>7.0.70</restcomm.slee.ext.version>
-		<restcomm.load.balancer.version>10.1.0-53</restcomm.load.balancer.version>
-
+		<restcomm.slee.ext.version>7.1.83</restcomm.slee.ext.version>
+		<restcomm.load.balancer.version>10.1.228</restcomm.load.balancer.version>
         <maven.du.plugin.jboss5.version>3.0.14</maven.du.plugin.jboss5.version>
         <maven.du.plugin.wildfly.version>4.0.2</maven.du.plugin.wildfly.version>
+		<maven.compiler.plugin.version>3.8.1</maven.compiler.plugin.version>
+		<maven.compiler.source>11</maven.compiler.source>
+		<maven.compiler.target>11</maven.compiler.target>
 	</properties>
 
 	<profiles>
@@ -52,7 +52,6 @@
 				<module>resources/cap</module>
 				<module>resources/tcap</module>
 				<module>resources/isup</module>
-				<module>test/ss7-test-sbb</module>
 			</modules>
 			<build>
 				<plugins>
@@ -89,15 +88,6 @@
 		</modules>
 	</profile>
 	<profile>
-		<id>disable-java8-doclint</id>
-		<activation>
-			<jdk>[1.8,)</jdk>
-		</activation>
-		<properties>
-			<additionalparam>-Xdoclint:none</additionalparam>
-		</properties>
-	</profile>
-	<profile>
 		<id>release-sign-artifacts</id>
 			<activation>
 				<property>
@@ -110,6 +100,7 @@
 					<plugin>
 						<groupId>org.apache.maven.plugins</groupId>
 						<artifactId>maven-gpg-plugin</artifactId>
+						<version>3.0.1</version>
 						<executions>
 							<execution>
 								<id>sign-artifacts</id>
@@ -123,7 +114,7 @@
 					<plugin>
 						<groupId>org.apache.maven.plugins</groupId>
 						<artifactId>maven-source-plugin</artifactId>
-						<version>2.1.2</version>
+						<version>3.2.1</version>
 						<executions>
 							<execution>
 								<id>attach-sources</id>
@@ -138,6 +129,39 @@
 			</build>
 		</profile>
 	</profiles>	
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>license-maven-plugin</artifactId>
+				<version>1.13</version>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>${maven.compiler.plugin.version}</version>
+				<configuration>
+					<source>${maven.compiler.source}</source>
+					<target>${maven.compiler.target}</target>
+					<debug>${compile.debug}</debug>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.sonatype.plugins</groupId>
+				<artifactId>nexus-staging-maven-plugin</artifactId>
+				<version>1.6.7</version>
+				<extensions>true</extensions>
+				<executions>
+					<execution>
+						<id>deploy-to-sonatype</id>
+						<phase>none</phase>
+					</execution>
+				</executions>
+				<configuration combine.self="override">
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>		
 
 
 	<!-- dupe info from parent, but it's only way to retrieve the parent without checkout -->
@@ -158,7 +182,7 @@
 			</snapshots>
 		</repository>
 
-	<!-- the place to extra repos -->
+		<!-- the place to extra repos -->
 		<repository>
 			<id>jboss-public-repository-group</id>
 			<name>JBoss Public Maven Repository Group</name>

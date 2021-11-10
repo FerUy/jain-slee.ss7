@@ -46,14 +46,15 @@ public class MAPServiceCallHandlingWrapper implements MAPServiceCallHandling {
 	protected MAPProviderWrapper mapProviderWrapper;
 
 	/**
+	 * @param mapProviderWrapper
 	 * @param mapServiceCallHandling
 	 */
-	public MAPServiceCallHandlingWrapper(MAPProviderWrapper mapProviderWrapper, MAPServiceCallHandling mapCallHandling) {
-		this.wrappedCallHandling = mapCallHandling;
+	public MAPServiceCallHandlingWrapper(MAPProviderWrapper mapProviderWrapper, MAPServiceCallHandling mapServiceCallHandling) {
+		this.wrappedCallHandling = mapServiceCallHandling;
 		this.mapProviderWrapper = mapProviderWrapper;
 	}
 
-	public void acivate() {
+	public void activate() {
 		throw new UnsupportedOperationException();
 	}
 

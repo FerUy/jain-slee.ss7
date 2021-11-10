@@ -19,7 +19,7 @@ Event Class::
 
 Version for all defined events is 1.0
 
-Vendor for all defined events is org.mobicents
+Vendor for all defined events is org.restcomm
 
 Spaces where introduced in `Name`  column values, to correctly render the table.
 Please remove them when using copy/paste.
@@ -81,4 +81,4 @@ It is fired on both types of activities.
 It indicates timeout of transaction:
 
 * Event name: TRANSACTION_ENDED
-* Class name: org.mobicents.slee.resources.ss7.isup.events.TransactionEnded
+* Class name: org.restcomm.slee.resources.ss7.isup.events.TransactionEnded

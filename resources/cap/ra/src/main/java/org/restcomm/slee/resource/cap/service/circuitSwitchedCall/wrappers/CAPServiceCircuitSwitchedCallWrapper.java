@@ -45,14 +45,15 @@ public class CAPServiceCircuitSwitchedCallWrapper implements CAPServiceCircuitSw
 	protected CAPProviderWrapper capProviderWrapper;
 
 	/**
-	 * @param CAPServiceCircuitSwitchedCall
+	 * @param capProviderWrapper
+	 * @param capServiceCircuitSwitchedCall
 	 */
 	public CAPServiceCircuitSwitchedCallWrapper(CAPProviderWrapper capProviderWrapper, CAPServiceCircuitSwitchedCall capServiceCircuitSwitchedCall) {
 		this.wrappedCircuitSwitchedCall = capServiceCircuitSwitchedCall;
 		this.capProviderWrapper = capProviderWrapper;
 	}
 
-	public void acivate() {
+	public void activate() {
 		throw new UnsupportedOperationException();
 	}
 
@@ -95,6 +96,12 @@ public class CAPServiceCircuitSwitchedCallWrapper implements CAPServiceCircuitSw
 	public CAPDialogCircuitSwitchedCall createNewDialog(CAPApplicationContext appCntx, SccpAddress origAddress, SccpAddress destAddress) throws CAPException {
         return this.createNewDialog(appCntx, origAddress, destAddress, null);
 	}
+
+
+    public CAPDialogCircuitSwitchedCall createNewRelayedDialog(CAPApplicationContext appCntx, SccpAddress origAddress, SccpAddress destAddress,
+            Long relayedLocalTrId) throws CAPException {
+        throw new UnsupportedOperationException();
+    }
 
 	public void addCAPServiceListener(CAPServiceCircuitSwitchedCallListener capServiceListener) {
 		throw new UnsupportedOperationException();

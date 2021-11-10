@@ -23,7 +23,6 @@
 package org.restcomm.slee.resource.cap;
 
 import java.io.Serializable;
-
 import javax.slee.resource.ActivityHandle;
 
 import org.restcomm.slee.resource.cap.wrappers.CAPDialogWrapper;

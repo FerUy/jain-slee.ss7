@@ -23,6 +23,8 @@
 package org.restcomm.slee.resource.cap.service.circuitSwitchedCall.wrappers;
 
 import java.util.ArrayList;
+
+import org.restcomm.protocols.ss7.cap.api.CAPDialog;
 import org.restcomm.protocols.ss7.cap.api.isup.GenericNumberCap;
 import org.restcomm.protocols.ss7.cap.api.isup.LocationNumberCap;
 import org.restcomm.protocols.ss7.cap.api.isup.OriginalCalledNumberCap;
@@ -58,6 +60,11 @@ public class ConnectRequestWrapper extends CircuitSwitchedCallMessageWrapper<Con
 
 	public boolean getBorInterrogationRequested() {
 		return this.wrappedEvent.getBorInterrogationRequested();
+	}
+
+	@Override
+	public boolean getSuppressNCSI() {
+		return this.wrappedEvent.getSuppressNCSI();
 	}
 
 	public CUGInterlock getCUGInterlock() {
@@ -123,11 +130,6 @@ public class ConnectRequestWrapper extends CircuitSwitchedCallMessageWrapper<Con
 	public boolean getSuppressionOfAnnouncement() {
 		return this.wrappedEvent.getSuppressionOfAnnouncement();
 	}
-
-    @Override
-    public boolean getSuppressNCSI() {
-        return this.wrappedEvent.getSuppressNCSI();
-    }
 
 	public String toString() {
 		return "ConnectRequestWrapper [wrapped=" + this.wrappedEvent + "]";

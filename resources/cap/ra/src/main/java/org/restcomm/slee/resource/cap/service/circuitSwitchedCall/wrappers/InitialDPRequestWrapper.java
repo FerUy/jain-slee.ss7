@@ -22,6 +22,7 @@
 
 package org.restcomm.slee.resource.cap.service.circuitSwitchedCall.wrappers;
 
+import org.restcomm.protocols.ss7.cap.api.CAPDialog;
 import org.restcomm.protocols.ss7.cap.api.isup.CalledPartyNumberCap;
 import org.restcomm.protocols.ss7.cap.api.isup.CallingPartyNumberCap;
 import org.restcomm.protocols.ss7.cap.api.isup.CauseCap;
@@ -195,4 +196,8 @@ public class InitialDPRequestWrapper extends CircuitSwitchedCallMessageWrapper<I
 		return "InitialDPRequestWrapper [wrapped=" + this.wrappedEvent + "]";
 	}
 
+	@Override
+	public void setCAPDialog(CAPDialog capDialog) {
+		// TODO
+	}
 }

@@ -15,7 +15,7 @@
 	</para>
 	
 	<programlisting language="java">
-package org.mobicents.slee.resource.map;
+package org.restcomm.slee.resource.map;
 
 import org.restcomm.protocols.ss7.map.api.MAPDialog;
 

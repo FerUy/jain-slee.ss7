@@ -33,21 +33,19 @@ import org.restcomm.slee.resource.map.MAPResourceAdaptor;
 import org.restcomm.slee.resource.map.wrappers.MAPDialogWrapper;
 
 /**
- * 
  * @author sergey vetyutnev
- * 
  */
 public class MAPDialogPdpContextActivationWrapper extends MAPDialogWrapper<MAPDialogPdpContextActivation> implements MAPDialogPdpContextActivation {
 
-	public MAPDialogPdpContextActivationWrapper(MAPDialogPdpContextActivation wrappedDialog, MAPDialogActivityHandle activityHandle,
-			MAPResourceAdaptor ra) {
-		super(wrappedDialog, activityHandle, ra);
-	}
+    public MAPDialogPdpContextActivationWrapper(MAPDialogPdpContextActivation wrappedDialog, MAPDialogActivityHandle activityHandle,
+                                                MAPResourceAdaptor ra) {
+        super(wrappedDialog, activityHandle, ra);
+    }
 
-	@Override
-	public MAPDialogPdpContextActivation getWrappedDialog() {
-		return this.wrappedDialog;
-	}
+    @Override
+    public MAPDialogPdpContextActivation getWrappedDialog() {
+        return this.wrappedDialog;
+    }
 
     @Override
     public Long addSendRoutingInfoForGprsRequest(IMSI imsi, GSNAddress ggsnAddress, ISDNAddressString ggsnNumber, MAPExtensionContainer extensionContainer)
@@ -57,24 +55,58 @@ public class MAPDialogPdpContextActivationWrapper extends MAPDialogWrapper<MAPDi
 
     @Override
     public Long addSendRoutingInfoForGprsRequest(int customInvokeTimeout, IMSI imsi, GSNAddress ggsnAddress, ISDNAddressString ggsnNumber,
-            MAPExtensionContainer extensionContainer) throws MAPException {
+                                                 MAPExtensionContainer extensionContainer) throws MAPException {
         return this.wrappedDialog.addSendRoutingInfoForGprsRequest(customInvokeTimeout, imsi, ggsnAddress, ggsnNumber, extensionContainer);
     }
 
     @Override
     public void addSendRoutingInfoForGprsResponse(long invokeId, GSNAddress sgsnAddress, GSNAddress ggsnAddress, Integer mobileNotReachableReason,
-            MAPExtensionContainer extensionContainer) throws MAPException {
+                                                  MAPExtensionContainer extensionContainer) throws MAPException {
         this.wrappedDialog.addSendRoutingInfoForGprsResponse(invokeId, sgsnAddress, ggsnAddress, mobileNotReachableReason, extensionContainer);
     }
 
     @Override
-    public Boolean isDoNotSendProtcolVersion() {
-        return this.wrappedDialog.isDoNotSendProtcolVersion();
+    public int getShortTimer() {
+        return this.wrappedDialog.getShortTimer();
     }
 
     @Override
-    public void setDoNotSendProtocolVersion(Boolean isSendProtocolVersion) {
-        this.wrappedDialog.setDoNotSendProtocolVersion(isSendProtocolVersion);
+    public int getMediumTimer() {
+        return this.wrappedDialog.getMediumTimer();
     }
 
+    @Override
+    public int getLongTimer() {
+        return this.wrappedDialog.getLongTimer();
+    }
+
+    @Override
+    public Boolean isDoNotSendProtocolVersion() {
+        return this.wrappedDialog.isDoNotSendProtocolVersion();
+    }
+
+    @Override
+    public void setDoNotSendProtocolVersion(Boolean aBoolean) {
+        this.wrappedDialog.setDoNotSendProtocolVersion(aBoolean);
+    }
+
+    @Override
+    public long getIdleTaskTimeout() {
+        return this.wrappedDialog.getIdleTaskTimeout();
+    }
+
+    @Override
+    public void setIdleTaskTimeout(long l) {
+        this.wrappedDialog.setIdleTaskTimeout(l);
+    }
+
+    @Override
+    public long getStartTimeDialog() {
+        return this.wrappedDialog.getStartTimeDialog();
+    }
+
+    @Override
+    public void setExtensionContainer(MAPExtensionContainer mapExtensionContainer) {
+        this.wrappedDialog.setExtensionContainer(mapExtensionContainer);
+    }
 }

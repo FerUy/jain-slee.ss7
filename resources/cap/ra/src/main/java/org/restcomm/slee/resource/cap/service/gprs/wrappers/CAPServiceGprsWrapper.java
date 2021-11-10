@@ -45,14 +45,15 @@ public class CAPServiceGprsWrapper implements CAPServiceGprs {
 	protected CAPProviderWrapper capProviderWrapper;
 
 	/**
-	 * @param CAPServiceGPRS
+	 * @param capProviderWrapper
+	 * @param capServiceGPRS
 	 */
-	public CAPServiceGprsWrapper(CAPProviderWrapper capProviderWrapper, CAPServiceGprs capServiceGprs) {
-		this.wrappedGprs = capServiceGprs;
+	public CAPServiceGprsWrapper(CAPProviderWrapper capProviderWrapper, CAPServiceGprs capServiceGPRS) {
+		this.wrappedGprs = capServiceGPRS;
 		this.capProviderWrapper = capProviderWrapper;
 	}
 
-	public void acivate() {
+	public void activate() {
 		throw new UnsupportedOperationException();
 	}
 

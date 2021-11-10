@@ -31,7 +31,7 @@
 				<para>
 					Depending on service used, activity object provides additional set of methods. For instance 
 					<literal>Circuit Switched Call</literal> dialog: 
-					<classname>org.restcomm.protocols.ss7.cap.api.service.circuitSwitchedCall.CAPDialogCircuitSwitchedCall</classname> 
+					<classname>org.restcomm.protocols.ss7.cap.api.service.circuitSwitchedCall.CAPDialogCircuitSwitchedCall</classname>
 					exposes methods specific for exchange of call related messages. 
 				</para>
 			</listitem>

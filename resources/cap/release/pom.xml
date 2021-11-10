@@ -38,6 +38,7 @@
 										<copy overwrite="true" file="${basedir}/build-jboss5.xml" tofile="${release.dir}/resources/cap/build.xml">
 											<filterset>
 												<filter token="JBOSS.PATH" value="${jboss.path}" />
+												<filter token="JBOSS.CONFIG" value="${node}" />
 											</filterset>
 										</copy>
 									</tasks>

@@ -37,9 +37,10 @@ import org.restcomm.protocols.ss7.map.api.primitives.USSDString;
 import org.restcomm.protocols.ss7.map.api.service.supplementary.MAPDialogSupplementary;
 import org.restcomm.protocols.ss7.map.api.service.supplementary.ProcessUnstructuredSSRequest;
 import org.restcomm.protocols.ss7.map.datacoding.CBSDataCodingSchemeImpl;
+import org.mobicents.slee.SbbContextExt;
 import org.restcomm.slee.resource.map.MAPContextInterfaceFactory;
 import org.restcomm.slee.resource.map.events.DialogDelimiter;
-import org.mobicents.slee.SbbContextExt;
+import org.restcomm.slee.resource.map.events.DialogRequest;
 
 /**
  *
@@ -53,7 +54,7 @@ public abstract class Ss7TestSbb implements Sbb {
     protected Tracer logger;
 
     protected static final ResourceAdaptorTypeID mapRATypeID = new ResourceAdaptorTypeID("MAPResourceAdaptorType",
-            "org.restcomm", "2.0");
+            "org.mobicents", "2.0");
     protected static final String mapRaLink = "MAPRA";
     protected MAPContextInterfaceFactory mapAcif;
     protected MAPProvider mapProvider;
@@ -116,14 +117,12 @@ public abstract class Ss7TestSbb implements Sbb {
     }
 
 
-	public void onDialogRequest(org.restcomm.slee.resource.map.events.DialogRequest evt, ActivityContextInterface aci) {
+	public void onDialogRequest(DialogRequest evt, ActivityContextInterface aci) {
         this.logger.info("New MAP Dialog. Received event MAPOpenInfo " + evt);
-        this.logger.info("New MAP Dialog. Received MAPDialog=" + evt.getMAPDialog() + " LocalAddress=["
-                + evt.getMAPDialog().getLocalAddress() + "] RemoteAddress=[" + evt.getMAPDialog().getRemoteAddress() + "]");
 	}
 
 	public void onProcessUnstructuredSSRequest(ProcessUnstructuredSSRequest evt, ActivityContextInterface aci) {
-        this.logger.info(String.format("Received PROCESS_UNSTRUCTURED_SS_REQUEST_INDICATION=%s", evt));
+        this.logger.info(String.format("Received PROCESS_UNSTRUCTURED_SS_REQUEST_INDICATION=%s networkID=%s", evt, evt.getMAPDialog().getNetworkId()));
 
         this.setProcessUnstructuredSSRequestInvokeId(evt.getInvokeId());
 	}

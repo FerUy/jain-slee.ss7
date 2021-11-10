@@ -106,8 +106,8 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
     private FireableEventTypeFilter eventTypeFilter;
     
     private ResourceAdaptorContext raContext;
-    ////////////
-    // Flafgs //
+    /////////////
+    // Flags  //
     ////////////
     private static final int EVENT_FLAGS = getEventFlags();
     private static final int ACTIVITY_FLAGS = getActivityFlags();
@@ -130,7 +130,7 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
     private ISUPProvider isupProvider;
     private boolean transportUp = false;
     
-    private int localspc,ni;
+    private int localspc, ni;
     
     private static int getEventFlags() {
         int eventFlags = EventFlags.REQUEST_EVENT_UNREFERENCED_CALLBACK;
@@ -184,7 +184,7 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
             // tracer.info("Sucssefully connected to ISUP service[" + this.isupJndi + "]");
 
             ObjectName objectName = new ObjectName("org.restcomm.ss7:service=ISUPSS7Service");
-            Object object = null;
+            Object object;
             if (ManagementFactory.getPlatformMBeanServer().isRegistered(objectName)) {
                 // trying to get via MBeanServer
                 object = ManagementFactory.getPlatformMBeanServer().getAttribute(objectName, "Stack");
@@ -232,14 +232,13 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
 
 	public void raVerifyConfiguration(ConfigProperties configProperties) throws InvalidConfigurationException {
 		try {
-
             if (tracer.isInfoEnabled()) {
-                    tracer.info("Verifying configuring ISUPA: " + this.raContext.getEntityName());
+            	tracer.info("Verifying configuring ISUP RA: " + this.raContext.getEntityName());
             }
 
             this.isupJndi = (String) configProperties.getProperty(CONF_ISUP_JNDI).getValue();
             if (this.isupJndi == null) {
-                    throw new InvalidConfigurationException("ISUP JNDI lookup name cannot be null");
+            	throw new InvalidConfigurationException("ISUP JNDI lookup name cannot be null");
             }
 
 		} catch (Exception e) {
@@ -280,8 +279,7 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
     }
 
     public ActivityHandle getActivityHandle(Object act) {
-    	if(act instanceof CircuitActivity)
-    	{
+    	if(act instanceof CircuitActivity) {
     		CircuitActivity activity = (CircuitActivity) act;
     		return createActivityHandle(activity);
     	}
@@ -289,8 +287,7 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
     }
 
     public void administrativeRemove(ActivityHandle handle) {
-    	if(this.activities.containsKey(handle))
-    	{
+    	if(this.activities.containsKey(handle)) {
     		//this.activities.remove(handle);
     	}
     }
@@ -334,8 +331,7 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
     // Some private //
     //////////////////
     
-    private ActivityHandle createActivityHandle(CircuitActivity ca)
-    {
+    private ActivityHandle createActivityHandle(CircuitActivity ca) {
     	long txKey = ca.getTransactionKey();
     	return new ISUPActivityHandle(txKey);
     	
@@ -350,8 +346,7 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
 	 */
 	public void onEvent(ISUPEvent event) {
 		
-		if(tracer.isInfoEnabled())
-		{
+		if(tracer.isInfoEnabled()) {
 			tracer.info("Received Message, code: "+event.getMessage().getMessageType().getCode());
 		}
 		
@@ -360,7 +355,7 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
 		// 2. get event type
 		// 3. fire
 		//ActivityHandle handle = createActivityHandle(tx);
-		String eventName = null;
+		String eventName;
 		int code = CircuitActivity.CALL_SESSION;
 		switch(event.getMessage().getMessageType().getCode())
 		{
@@ -508,7 +503,6 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
 		default:
 			tracer.severe("Received unkown event code: "+event.getMessage().getMessageType().getCode());			
 			return;
-			
 		}		
 		
 		final FireableEventType eventType = eventTypeCache.getEventType(eventLookupFacility, eventName);        
@@ -519,8 +513,7 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
 		CircuitActivity ca = (CircuitActivity)getActivity(new ISUPActivityHandle(tx));
 		tracer.info("Gotten circuit activity " + ca);
 
-      	if(ca == null)
-		{
+      	if (ca == null) {
       		if (eventTypeFilter.filterInitialEvent(eventType)) {
             	tracer.info("event " + eventName + " filtered");
             	
@@ -530,17 +523,15 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
     			ci.setCauseValue(CauseIndicators._CV_INVALID_MESSAGE_UNSPECIFIED);
     			cm.setCauseIndicators(ci);
     			
-    			try
-    			{
+    			try {
     				this.raProvider.sendMessage(cm,event.getDpc());
-    			}
-    			catch(Exception ex)
-    			{}
+    			} catch(Exception ex) {
+				}
     			
                 return;
             }
       		
-			//FIXME: determine in Qs if there is error msg to be sent.... can be extremly complciated since there is 40+ messages
+			//FIXME: determine in Qs if there is error msg to be sent.... can be extremely complicated since there is 40+ messages
 			try {
 				ca = this.raProvider.createCircuitActivity(event.getMessage(),event.getDpc());
 			} catch (ActivityAlreadyExistsException e) {
@@ -562,9 +553,7 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-		}
-      	else
-      	{
+		} else {
       		//may be also initial event , for example for blocking
       		if (eventTypeFilter.filterEvent(eventType) && eventTypeFilter.filterInitialEvent(eventType)) {
             	tracer.info("event " + eventName + " filtered");  
@@ -575,12 +564,11 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
     			ci.setCauseValue(CauseIndicators._CV_INVALID_MESSAGE_UNSPECIFIED);
     			cm.setCauseIndicators(ci);
     			
-    			try
-    			{
+    			try {
     				this.raProvider.sendMessage(cm,event.getDpc());
-    			}
-    			catch(Exception ex)
-    			{}
+    			} catch(Exception ex) {
+
+				}
     			
                 return;
             }
@@ -590,14 +578,13 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
 	}
 	
 	public void onTimeout(ISUPTimeoutEvent event) {		
-		ActivityHandle handle=new ISUPActivityHandle(
+		ActivityHandle handle = new ISUPActivityHandle(
 				CircuitActivity.generateTransactionKey(
 						event.getMessage().getCircuitIdentificationCode().getCIC(),
 						event.getDpc(),
 						CircuitActivity.getType(event.getMessage())));
 
-        if(this.activities.containsKey(handle))
-        {        		
+        if (this.activities.containsKey(handle)) {
                 TimeoutEvent te = new TimeoutEvent(event.getMessage(),event.getTimerId());
                 final FireableEventType eventType = eventTypeCache.getEventType(eventLookupFacility, "TRANSACTION_TIMEOUT");
                 if (eventTypeFilter.filterEvent(eventType)) {
@@ -626,18 +613,17 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
 	///////////////////////
     // RA Provider Class //
     ///////////////////////
-    private class RAISUPProviderImpl implements RAISUPProvider
-    {	
-		public CircuitActivity createCircuitActivity(ISUPMessage arg0,int dpc) throws IllegalArgumentException, ActivityAlreadyExistsException, 
+    private class RAISUPProviderImpl implements RAISUPProvider {
+		public CircuitActivity createCircuitActivity(ISUPMessage arg0, int dpc) throws IllegalArgumentException, ActivityAlreadyExistsException,
 			NullPointerException, IllegalStateException, SLEEException, StartActivityException {
 				
-			ActivityHandle handle=new ISUPActivityHandle(
+			ActivityHandle handle = new ISUPActivityHandle(
 					CircuitActivity.generateTransactionKey(
 							arg0.getCircuitIdentificationCode().getCIC(),
 							dpc,
 							CircuitActivity.getType(arg0)));
 
-	        if(activities.containsKey(handle))
+	        if (activities.containsKey(handle))
 	        	throw new ActivityAlreadyExistsException("Circuit activity already exists");
 	        
 			CircuitActivity activity = new CircuitActivity(arg0,dpc,this);
@@ -656,9 +642,8 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
 		}
 
 
-		public void sendMessage(ISUPMessage arg0,int dpc) throws ParameterException, IOException {
+		public void sendMessage(ISUPMessage arg0, int dpc) throws ParameterException, IOException {
 			isupProvider.sendMessage(arg0,dpc);
-			
 		}
 
 		public void notifyBlockedChannel(int cic, int dpc)
@@ -678,14 +663,12 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
 	        }
 		}
 		
-		public void notifyResetChannel(int cic, int dpc)
-		{
+		public void notifyResetChannel(int cic, int dpc) {
 			ActivityHandle handle=new ISUPActivityHandle(
-					CircuitActivity.generateTransactionKey(cic,dpc, CircuitActivity.CALL_SESSION));
+					CircuitActivity.generateTransactionKey(cic, dpc, CircuitActivity.CALL_SESSION));
 
-	        if(activities.containsKey(handle))
-	        {        		
-	                BlockedEvent be = new BlockedEvent(cic,dpc);
+	        if(activities.containsKey(handle)) {
+	                BlockedEvent be = new BlockedEvent(cic, dpc);
 	                final FireableEventType eventType = eventTypeCache.getEventType(eventLookupFacility, "RESET");
 	                if (eventTypeFilter.filterEvent(eventType)) {
 	                	tracer.info("event RESET filtered");            
@@ -700,8 +683,7 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
 			isupProvider.cancelTimer(cic,dpc,timerId);
 		}
 		
-		public void endActivity(CircuitActivity ac)
-		{
+		public void endActivity(CircuitActivity ac) {
 			isupProvider.cancelAllTimers(ac.getCIC(),ac.getDPC());
 			ActivityHandle handle=getActivityHandle(ac);
 			sleeEndpoint.endActivity(handle);
@@ -709,7 +691,7 @@ public class IsupResourceAdaptor implements ResourceAdaptor, ISUPListener {
 		}
 		
 		/* (non-Javadoc)
-		 * @see org.restcomm.slee.resources.ss7.isup.ratype.RAISUPProvider#isTransportUp()
+		 * @see org.mobicents.slee.resources.ss7.isup.ratype.RAISUPProvider#isTransportUp()
 		 */
 		public boolean isTransportUp() {
 			return transportUp;

@@ -44,21 +44,21 @@ public class MAPServiceLsmWrapper implements MAPServiceLsm {
 	protected MAPProviderWrapper mapProviderWrapper;
 
 	/**
-	 * @param mapServiceSupplementary
+	 * @param mapProviderWrapper
+	 * @param mapServiceLsm
 	 */
-	public MAPServiceLsmWrapper(MAPProviderWrapper mapProviderWrapper, MAPServiceLsm mapServiceSupplementary) {
-		this.wrappedLSM = mapServiceSupplementary;
+	public MAPServiceLsmWrapper(MAPProviderWrapper mapProviderWrapper, MAPServiceLsm mapServiceLsm) {
+		this.wrappedLSM = mapServiceLsm;
 		this.mapProviderWrapper = mapProviderWrapper;
 	}
 	
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.restcomm.protocols.ss7.map.api.MAPServiceBase#acivate()
+	 * @see org.restcomm.protocols.ss7.map.api.MAPServiceBase#activate()
 	 */
-	public void acivate() {
+	public void activate() {
 		throw new UnsupportedOperationException();
-
 	}
 	
 	/*
@@ -68,7 +68,6 @@ public class MAPServiceLsmWrapper implements MAPServiceLsm {
 	 */
 	public void deactivate() {
 		throw new UnsupportedOperationException();
-
 	}
 
 	/*
@@ -93,14 +92,14 @@ public class MAPServiceLsmWrapper implements MAPServiceLsm {
 	/* (non-Javadoc)
 	 * @see org.restcomm.protocols.ss7.map.api.MAPServiceBase#isServingService(org.restcomm.protocols.ss7.map.api.MAPApplicationContext)
 	 */
-	public ServingCheckData isServingService(MAPApplicationContext mapapplicationcontext) {
-		return this.wrappedLSM.isServingService(mapapplicationcontext);
+	public ServingCheckData isServingService(MAPApplicationContext mapApplicationContext) {
+		return this.wrappedLSM.isServingService(mapApplicationContext);
 	}
 
 	/* (non-Javadoc)
 	 * @see org.restcomm.protocols.ss7.map.api.service.lsm.MAPServiceLsm#addMAPServiceListener(org.restcomm.protocols.ss7.map.api.service.lsm.MAPServiceLsmListener)
 	 */
-	public void addMAPServiceListener(MAPServiceLsmListener mapservicelsmlistener) {
+	public void addMAPServiceListener(MAPServiceLsmListener mapServiceLsmListener) {
 		throw new UnsupportedOperationException();
 
 	}
@@ -130,7 +129,7 @@ public class MAPServiceLsmWrapper implements MAPServiceLsm {
 	/* (non-Javadoc)
 	 * @see org.restcomm.protocols.ss7.map.api.service.lsm.MAPServiceLsm#removeMAPServiceListener(org.restcomm.protocols.ss7.map.api.service.lsm.MAPServiceLsmListener)
 	 */
-	public void removeMAPServiceListener(MAPServiceLsmListener mapservicelsmlistener) {
+	public void removeMAPServiceListener(MAPServiceLsmListener mapServiceLsmListener) {
 		throw new UnsupportedOperationException();
 	}
 

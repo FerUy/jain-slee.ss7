@@ -14,28 +14,34 @@
     <dependency>
       <groupId>org.restcomm.protocols.ss7.isup</groupId>
       <artifactId>isup-api</artifactId>
+      <version>${ss7.version}</version>
     </dependency>
     <dependency>
       <groupId>org.restcomm.protocols.ss7.isup</groupId>
       <artifactId>isup-impl</artifactId>
+      <version>${ss7.version}</version>
     </dependency>
 
     <!-- Dep for M3UA -->
     <dependency>
       <groupId>org.restcomm.protocols.ss7.mtp</groupId>
       <artifactId>mtp</artifactId>
+      <version>${ss7.version}</version>
     </dependency>
     <dependency>
       <groupId>org.mobicents.protocols.stream</groupId>
       <artifactId>stream</artifactId>
+      <version>${stream.version}</version>
     </dependency>
     <dependency>
       <artifactId>m3ua-api</artifactId>
       <groupId>org.restcomm.protocols.ss7.m3ua</groupId>
+      <version>${ss7.version}</version>
     </dependency>
     <dependency>
       <artifactId>m3ua-impl</artifactId>
       <groupId>org.restcomm.protocols.ss7.m3ua</groupId>
+      <version>${ss7.version}</version>
     </dependency>
 
   </dependencies>
@@ -55,7 +61,7 @@
         </executions>
         <configuration>
           <library-name>isup</library-name>
-          <library-vendor>restcomm.org</library-vendor>
+          <library-vendor>mobicents.org</library-vendor>
           <library-version>1.0</library-version>
         </configuration>
       </plugin>

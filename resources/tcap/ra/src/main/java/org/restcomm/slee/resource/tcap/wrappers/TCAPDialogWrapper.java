@@ -95,7 +95,7 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
 	 * 
 	 * @see
 	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#getDataLength(org
-	 * .restcomm.protocols.ss7.tcap.api.tc.dialog.events.TCBeginRequest)
+	 * .mobicents.protocols.ss7.tcap.api.tc.dialog.events.TCBeginRequest)
 	 */
 	@Override
 	public int getDataLength(TCBeginRequest event) throws TCAPSendException {
@@ -107,7 +107,7 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
 	 * 
 	 * @see
 	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#getDataLength(org
-	 * .restcomm.protocols.ss7.tcap.api.tc.dialog.events.TCContinueRequest)
+	 * .mobicents.protocols.ss7.tcap.api.tc.dialog.events.TCContinueRequest)
 	 */
 	@Override
 	public int getDataLength(TCContinueRequest event) throws TCAPSendException {
@@ -119,7 +119,7 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
 	 * 
 	 * @see
 	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#getDataLength(org
-	 * .restcomm.protocols.ss7.tcap.api.tc.dialog.events.TCEndRequest)
+	 * .mobicents.protocols.ss7.tcap.api.tc.dialog.events.TCEndRequest)
 	 */
 	@Override
 	public int getDataLength(TCEndRequest event) throws TCAPSendException {
@@ -131,7 +131,7 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
 	 * 
 	 * @see
 	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#getDataLength(org
-	 * .restcomm.protocols.ss7.tcap.api.tc.dialog.events.TCUniRequest)
+	 * .mobicents.protocols.ss7.tcap.api.tc.dialog.events.TCUniRequest)
 	 */
 	@Override
 	public int getDataLength(TCUniRequest event) throws TCAPSendException {
@@ -172,11 +172,6 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
 	public void setRemoteAddress(SccpAddress address) {
 		this.wrappedDialog.setRemoteAddress(address);
 	}
-
-    @Override
-    public int getLocalSsn() {
-        return this.wrappedDialog.getLocalSsn();
-    }
 
 	/*
 	 * (non-Javadoc)
@@ -250,6 +245,18 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
 		throw new UnsupportedOperationException();
 	}
 
+	public long getIdleTaskTimeout() {
+		return 0;
+	}
+
+	public void setIdleTaskTimeout(long l) {
+
+	}
+
+	public long getStartTimeDialog() {
+		return 0;
+	}
+
 	/*
 	 * (non-Javadoc)
 	 * 
@@ -268,8 +275,8 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
 	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#isEstabilished()
 	 */
 	@Override
-	public boolean isEstabilished() {
-		return this.wrappedDialog.isEstabilished();
+	public boolean isEstablished() {
+		return this.wrappedDialog.isEstablished();
 	}
 
 	/*
@@ -292,14 +299,19 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
         this.wrappedDialog.setNetworkId(networkId);
     }
 
-    @Override
-    public long getIdleTaskTimeout() {
-        return this.wrappedDialog.getIdleTaskTimeout();
-    }
+	public Boolean isDoNotSendProtocolVersion() {
+		return this.wrappedDialog.isDoNotSendProtocolVersion();
+	}
+
+	public void setDoNotSendProtocolVersion(Boolean aBoolean) {
+		this.wrappedDialog.setDoNotSendProtocolVersion(aBoolean);
+	}
+
+
 
     @Override
-    public void setIdleTaskTimeout(long idleTaskTimeoutMs) {
-        this.wrappedDialog.setIdleTaskTimeout(idleTaskTimeoutMs);
+    public int getLocalSsn() {
+        return this.wrappedDialog.getLocalSsn();
     }
 
 	/*
@@ -346,7 +358,7 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#send(org.restcomm
+	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#send(org.mobicents
 	 * .protocols.ss7.tcap.api.tc.dialog.events.TCBeginRequest)
 	 */
 	@Override
@@ -358,7 +370,7 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#send(org.restcomm
+	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#send(org.mobicents
 	 * .protocols.ss7.tcap.api.tc.dialog.events.TCContinueRequest)
 	 */
 	@Override
@@ -370,7 +382,7 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#send(org.restcomm
+	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#send(org.mobicents
 	 * .protocols.ss7.tcap.api.tc.dialog.events.TCEndRequest)
 	 */
 	@Override
@@ -382,7 +394,7 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#send(org.restcomm
+	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#send(org.mobicents
 	 * .protocols.ss7.tcap.api.tc.dialog.events.TCUserAbortRequest)
 	 */
 	@Override
@@ -394,7 +406,7 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#send(org.restcomm
+	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#send(org.mobicents
 	 * .protocols.ss7.tcap.api.tc.dialog.events.TCUniRequest)
 	 */
 	@Override
@@ -407,7 +419,7 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
 	 * 
 	 * @see
 	 * org.restcomm.protocols.ss7.tcap.api.tc.dialog.Dialog#sendComponent(org
-	 * .restcomm.protocols.ss7.tcap.asn.comp.Component)
+	 * .mobicents.protocols.ss7.tcap.asn.comp.Component)
 	 */
 	@Override
 	public void sendComponent(Component componentRequest) throws TCAPSendException {
@@ -454,21 +466,6 @@ public class TCAPDialogWrapper implements Dialog, TCAPEvent {
     @Override
     public String toString() {
         return this.wrappedDialog.toString();
-    }
-
-    @Override
-    public Boolean isDoNotSendProtcolVersion() {
-        return this.wrappedDialog.isDoNotSendProtcolVersion();
-    }
-
-    @Override
-    public void setDoNotSendProtocolVersion(Boolean isSendProtocolVersion) {
-        this.wrappedDialog.setDoNotSendProtocolVersion(isSendProtocolVersion);
-    }
-
-    @Override
-    public long getStartTimeDialog() {
-        return this.wrappedDialog.getStartTimeDialog();
     }
 
 }

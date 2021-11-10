@@ -44,14 +44,14 @@ public class CAPServiceSmsWrapper implements CAPServiceSms {
 	protected CAPProviderWrapper capProviderWrapper;
 
 	/**
-	 * @param CAPServiceCircuitSwitchedCall
+	 * @param capServiceSms
 	 */
 	public CAPServiceSmsWrapper(CAPProviderWrapper capProviderWrapper, CAPServiceSms capServiceSms) {
 		this.wrappedSms = capServiceSms;
 		this.capProviderWrapper = capProviderWrapper;
 	}
 
-	public void acivate() {
+	public void activate() {
 		throw new UnsupportedOperationException();
 	}
 

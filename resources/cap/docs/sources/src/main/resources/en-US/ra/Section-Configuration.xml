@@ -31,7 +31,7 @@
 			   		<entry>mapJndi</entry>
 			   	    <entry>JNDI name of CAP stack</entry>
 			   	    <entry>java.lang.String</entry>
-			   	    <entry>java:/mobicents/ss7/cap</entry>
+			   	    <entry>java:/restcomm/ss7/cap</entry>
 			    </row>
 			</tbody>
 	 	</tgroup>

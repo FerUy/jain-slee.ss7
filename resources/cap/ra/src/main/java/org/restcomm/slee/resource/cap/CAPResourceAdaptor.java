@@ -138,8 +138,6 @@ import org.restcomm.slee.resource.cap.service.circuitSwitchedCall.wrappers.Reque
 import org.restcomm.slee.resource.cap.service.circuitSwitchedCall.wrappers.ResetTimerRequestWrapper;
 import org.restcomm.slee.resource.cap.service.circuitSwitchedCall.wrappers.SendChargingInformationRequestWrapper;
 import org.restcomm.slee.resource.cap.service.circuitSwitchedCall.wrappers.SpecializedResourceReportRequestWrapper;
-import org.restcomm.slee.resource.cap.service.circuitSwitchedCall.wrappers.SplitLegRequestWrapper;
-import org.restcomm.slee.resource.cap.service.circuitSwitchedCall.wrappers.SplitLegResponseWrapper;
 import org.restcomm.slee.resource.cap.service.gprs.wrappers.ActivityTestGPRSRequestWrapper;
 import org.restcomm.slee.resource.cap.service.gprs.wrappers.ActivityTestGPRSResponseWrapper;
 import org.restcomm.slee.resource.cap.service.gprs.wrappers.ApplyChargingGPRSRequestWrapper;
@@ -183,8 +181,7 @@ import java.lang.management.ManagementFactory;
 public class CAPResourceAdaptor implements ResourceAdaptor, CAPDialogListener, CAPServiceCircuitSwitchedCallListener,
 		CAPServiceGprsListener, CAPServiceSmsListener {
 	/**
-	 * for all events we are interested in knowing when the event failed to be
-	 * processed
+	 * for all events we are interested in knowing when the event failed to be processed
 	 */
 	public static final int DEFAULT_EVENT_FLAGS = EventFlags.REQUEST_PROCESSING_FAILED_CALLBACK;
 
@@ -194,12 +191,11 @@ public class CAPResourceAdaptor implements ResourceAdaptor, CAPDialogListener, C
 	 * This is local proxy of provider.
 	 */
 	protected CAPProviderWrapper capProvider = null;
-	protected CAPProvider realProvider = null; // so we dont have to "get"
+	protected CAPProvider realProvider = null; // so we don't have to "get"
 	private Tracer tracer;
 	private transient SleeEndpoint sleeEndpoint = null;
 
 	private ResourceAdaptorContext resourceAdaptorContext;
-	private CAPResourceAdaptorStatisticsUsageParameters defaultUsageParameters;
 
 	private EventIDCache eventIdCache = null;
 
@@ -216,6 +212,8 @@ public class CAPResourceAdaptor implements ResourceAdaptor, CAPDialogListener, C
 	private String capJndi = null;
 	private transient static final Address address = new Address(AddressPlan.IP, "localhost");
 
+	private CAPResourceAdaptorStatisticsUsageParameters defaultUsageParameters;
+	
 	public CAPResourceAdaptor() {
 		this.capProvider = new CAPProviderWrapper(this);
 	}
@@ -364,9 +362,9 @@ public class CAPResourceAdaptor implements ResourceAdaptor, CAPDialogListener, C
 
 			this.sleeEndpoint = resourceAdaptorContext.getSleeEndpoint();
 
-			this.realProvider.getCAPServiceCircuitSwitchedCall().acivate();
-			this.realProvider.getCAPServiceGprs().acivate();
-			this.realProvider.getCAPServiceSms().acivate();
+			this.realProvider.getCAPServiceCircuitSwitchedCall().activate();
+			this.realProvider.getCAPServiceGprs().activate();
+			this.realProvider.getCAPServiceSms().activate();
 
 			this.capProvider.setWrappedProvider(this.realProvider);
 		} catch (Exception e) {
@@ -445,14 +443,13 @@ public class CAPResourceAdaptor implements ResourceAdaptor, CAPDialogListener, C
 
 		this.eventIdCache = new EventIDCache(this.tracer);
 
-		try {
-			this.defaultUsageParameters =
-					(CAPResourceAdaptorStatisticsUsageParameters) raContext.getDefaultUsageParameterSet();
+        try {
+            this.defaultUsageParameters = (CAPResourceAdaptorStatisticsUsageParameters) raContext.getDefaultUsageParameterSet();
 
-			tracer.info("defaultUsageParameters: " + this.defaultUsageParameters);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+            tracer.info("defaultUsageParameters: " + this.defaultUsageParameters);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 	}
 
 	public void unsetResourceAdaptorContext() {
@@ -978,29 +975,21 @@ public class CAPResourceAdaptor implements ResourceAdaptor, CAPDialogListener, C
     }
 
     @Override
-    public void onSplitLegRequest(SplitLegRequest ind) {
-        CAPDialogCircuitSwitchedCallWrapper capDialogCircuitSwitchedCallWrapper = (CAPDialogCircuitSwitchedCallWrapper) ind
-                .getCAPDialog().getUserObject();
-        SplitLegRequestWrapper event = new SplitLegRequestWrapper(capDialogCircuitSwitchedCallWrapper, ind);
-        onEvent(event.getEventTypeName(), capDialogCircuitSwitchedCallWrapper, event);
-    }
-
-    @Override
-    public void onSplitLegResponse(SplitLegResponse ind) {
-        CAPDialogCircuitSwitchedCallWrapper capDialogCircuitSwitchedCallWrapper = (CAPDialogCircuitSwitchedCallWrapper) ind
-                .getCAPDialog().getUserObject();
-        SplitLegResponseWrapper event = new SplitLegResponseWrapper(capDialogCircuitSwitchedCallWrapper, ind);
-        onEvent(event.getEventTypeName(), capDialogCircuitSwitchedCallWrapper, event);
-    }
-
-    @Override
     public void onCollectInformationRequest(CollectInformationRequest ind) {
         CAPDialogCircuitSwitchedCallWrapper capDialogCircuitSwitchedCallWrapper = (CAPDialogCircuitSwitchedCallWrapper) ind.getCAPDialog().getUserObject();
         CollectInformationRequestWrapper event = new CollectInformationRequestWrapper(capDialogCircuitSwitchedCallWrapper, ind);
         onEvent(event.getEventTypeName(), capDialogCircuitSwitchedCallWrapper, event);
     }
 
-    @Override
+	public void onSplitLegRequest(SplitLegRequest splitLegRequest) {
+		// TODO
+	}
+
+	public void onSplitLegResponse(SplitLegResponse splitLegResponse) {
+		// TODO
+	}
+
+	@Override
     public void onCallGapRequest(CallGapRequest ind) {
         CAPDialogCircuitSwitchedCallWrapper capDialogCircuitSwitchedCallWrapper = (CAPDialogCircuitSwitchedCallWrapper) ind
                 .getCAPDialog().getUserObject();

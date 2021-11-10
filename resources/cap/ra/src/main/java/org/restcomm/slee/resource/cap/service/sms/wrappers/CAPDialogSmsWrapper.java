@@ -54,42 +54,40 @@ import org.restcomm.slee.resource.cap.CAPResourceAdaptor;
 import org.restcomm.slee.resource.cap.wrappers.CAPDialogWrapper;
 
 /**
- * 
  * @author sergey vetyutnev
- * 
  */
 public class CAPDialogSmsWrapper extends CAPDialogWrapper<CAPDialogSms> implements CAPDialogSms {
 
-	public CAPDialogSmsWrapper(CAPDialogSms wrappedDialog, CAPDialogActivityHandle activityHandle, CAPResourceAdaptor ra) {
-		super(wrappedDialog, activityHandle, ra);
-	}
+    public CAPDialogSmsWrapper(CAPDialogSms wrappedDialog, CAPDialogActivityHandle activityHandle, CAPResourceAdaptor ra) {
+        super(wrappedDialog, activityHandle, ra);
+    }
 
-	@Override
-	public CAPDialogSms getWrappedDialog() {
-		return this.wrappedDialog;
-	}
+    @Override
+    public CAPDialogSms getWrappedDialog() {
+        return this.wrappedDialog;
+    }
 
     @Override
     public Long addConnectSMSRequest(SMSAddressString callingPartysNumber, CalledPartyBCDNumber destinationSubscriberNumber, ISDNAddressString smscAddress,
-            CAPExtensions extensions) throws CAPException {
+                                     CAPExtensions extensions) throws CAPException {
         return this.wrappedDialog.addConnectSMSRequest(callingPartysNumber, destinationSubscriberNumber, smscAddress, extensions);
     }
 
     @Override
     public Long addConnectSMSRequest(int customInvokeTimeout, SMSAddressString callingPartysNumber, CalledPartyBCDNumber destinationSubscriberNumber,
-            ISDNAddressString smscAddress, CAPExtensions extensions) throws CAPException {
+                                     ISDNAddressString smscAddress, CAPExtensions extensions) throws CAPException {
         return this.wrappedDialog.addConnectSMSRequest(customInvokeTimeout, callingPartysNumber, destinationSubscriberNumber, smscAddress, extensions);
     }
 
     @Override
     public Long addEventReportSMSRequest(EventTypeSMS eventTypeSMS, EventSpecificInformationSMS eventSpecificInformationSMS, MiscCallInfo miscCallInfo,
-            CAPExtensions extensions) throws CAPException {
+                                         CAPExtensions extensions) throws CAPException {
         return this.wrappedDialog.addEventReportSMSRequest(eventTypeSMS, eventSpecificInformationSMS, miscCallInfo, extensions);
     }
 
     @Override
     public Long addEventReportSMSRequest(int customInvokeTimeout, EventTypeSMS eventTypeSMS, EventSpecificInformationSMS eventSpecificInformationSMS,
-            MiscCallInfo miscCallInfo, CAPExtensions extensions) throws CAPException {
+                                         MiscCallInfo miscCallInfo, CAPExtensions extensions) throws CAPException {
         return this.wrappedDialog.addEventReportSMSRequest(customInvokeTimeout, eventTypeSMS, eventSpecificInformationSMS, miscCallInfo, extensions);
     }
 
@@ -105,11 +103,11 @@ public class CAPDialogSmsWrapper extends CAPDialogWrapper<CAPDialogSms> implemen
 
     @Override
     public Long addInitialDPSMSRequest(int serviceKey, CalledPartyBCDNumber destinationSubscriberNumber, SMSAddressString callingPartyNumber,
-            EventTypeSMS eventTypeSMS, IMSI imsi, LocationInformation locationInformationMSC, LocationInformationGPRS locationInformationGPRS,
-            ISDNAddressString smscCAddress, TimeAndTimezone timeAndTimezone, TPShortMessageSpecificInfo tPShortMessageSpecificInfo,
-            TPProtocolIdentifier tPProtocolIdentifier, TPDataCodingScheme tPDataCodingScheme, TPValidityPeriod tPValidityPeriod, CAPExtensions extensions,
-            CallReferenceNumber smsReferenceNumber, ISDNAddressString mscAddress, ISDNAddressString sgsnNumber, MSClassmark2 mSClassmark2,
-            GPRSMSClass gprsMSClass, IMEI imei, ISDNAddressString calledPartyNumber) throws CAPException {
+                                       EventTypeSMS eventTypeSMS, IMSI imsi, LocationInformation locationInformationMSC, LocationInformationGPRS locationInformationGPRS,
+                                       ISDNAddressString smscCAddress, TimeAndTimezone timeAndTimezone, TPShortMessageSpecificInfo tPShortMessageSpecificInfo,
+                                       TPProtocolIdentifier tPProtocolIdentifier, TPDataCodingScheme tPDataCodingScheme, TPValidityPeriod tPValidityPeriod, CAPExtensions extensions,
+                                       CallReferenceNumber smsReferenceNumber, ISDNAddressString mscAddress, ISDNAddressString sgsnNumber, MSClassmark2 mSClassmark2,
+                                       GPRSMSClass gprsMSClass, IMEI imei, ISDNAddressString calledPartyNumber) throws CAPException {
         return this.wrappedDialog.addInitialDPSMSRequest(serviceKey, destinationSubscriberNumber, callingPartyNumber, eventTypeSMS, imsi,
                 locationInformationMSC, locationInformationGPRS, smscCAddress, timeAndTimezone, tPShortMessageSpecificInfo, tPProtocolIdentifier,
                 tPDataCodingScheme, tPValidityPeriod, extensions, smsReferenceNumber, mscAddress, sgsnNumber, mSClassmark2, gprsMSClass, imei,
@@ -118,11 +116,11 @@ public class CAPDialogSmsWrapper extends CAPDialogWrapper<CAPDialogSms> implemen
 
     @Override
     public Long addInitialDPSMSRequest(int customInvokeTimeout, int serviceKey, CalledPartyBCDNumber destinationSubscriberNumber,
-            SMSAddressString callingPartyNumber, EventTypeSMS eventTypeSMS, IMSI imsi, LocationInformation locationInformationMSC,
-            LocationInformationGPRS locationInformationGPRS, ISDNAddressString smscCAddress, TimeAndTimezone timeAndTimezone,
-            TPShortMessageSpecificInfo tPShortMessageSpecificInfo, TPProtocolIdentifier tPProtocolIdentifier, TPDataCodingScheme tPDataCodingScheme,
-            TPValidityPeriod tPValidityPeriod, CAPExtensions extensions, CallReferenceNumber smsReferenceNumber, ISDNAddressString mscAddress,
-            ISDNAddressString sgsnNumber, MSClassmark2 mSClassmark2, GPRSMSClass gprsMSClass, IMEI imei, ISDNAddressString calledPartyNumber)
+                                       SMSAddressString callingPartyNumber, EventTypeSMS eventTypeSMS, IMSI imsi, LocationInformation locationInformationMSC,
+                                       LocationInformationGPRS locationInformationGPRS, ISDNAddressString smscCAddress, TimeAndTimezone timeAndTimezone,
+                                       TPShortMessageSpecificInfo tPShortMessageSpecificInfo, TPProtocolIdentifier tPProtocolIdentifier, TPDataCodingScheme tPDataCodingScheme,
+                                       TPValidityPeriod tPValidityPeriod, CAPExtensions extensions, CallReferenceNumber smsReferenceNumber, ISDNAddressString mscAddress,
+                                       ISDNAddressString sgsnNumber, MSClassmark2 mSClassmark2, GPRSMSClass gprsMSClass, IMEI imei, ISDNAddressString calledPartyNumber)
             throws CAPException {
         return this.wrappedDialog.addInitialDPSMSRequest(customInvokeTimeout, serviceKey, destinationSubscriberNumber, callingPartyNumber, eventTypeSMS, imsi,
                 locationInformationMSC, locationInformationGPRS, smscCAddress, timeAndTimezone, tPShortMessageSpecificInfo, tPProtocolIdentifier,
@@ -175,4 +173,38 @@ public class CAPDialogSmsWrapper extends CAPDialogWrapper<CAPDialogSms> implemen
         return "CAPDialogSmsWrapper [wrappedDialog=" + wrappedDialog + "]";
     }
 
+    @Override
+    public int getTimerCircuitSwitchedCallControlShort() {
+        return this.wrappedDialog.getTimerCircuitSwitchedCallControlShort();
+    }
+
+    @Override
+    public int getTimerCircuitSwitchedCallControlMedium() {
+        return this.wrappedDialog.getTimerCircuitSwitchedCallControlMedium();
+    }
+
+    @Override
+    public int getTimerCircuitSwitchedCallControlLong() {
+        return this.wrappedDialog.getTimerCircuitSwitchedCallControlLong();
+    }
+
+    @Override
+    public int getTimerSmsShort() {
+        return this.wrappedDialog.getTimerSmsShort();
+    }
+
+    @Override
+    public int getTimerGprsShort() {
+        return this.wrappedDialog.getTimerGprsShort();
+    }
+
+    @Override
+    public long getIdleTaskTimeout() {
+        return this.wrappedDialog.getIdleTaskTimeout();
+    }
+
+    @Override
+    public void setIdleTaskTimeout(long l) {
+        this.wrappedDialog.setIdleTaskTimeout(l);
+    }
 }

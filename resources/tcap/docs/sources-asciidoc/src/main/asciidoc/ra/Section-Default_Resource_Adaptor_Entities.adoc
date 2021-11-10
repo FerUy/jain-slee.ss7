@@ -14,7 +14,7 @@ The `TCAPRA` entity is also bound to Resource Adaptor Link Name `TCAPRA`,  to us
 		<resource-adaptor-type-binding>
 			<resource-adaptor-type-ref>
 				<resource-adaptor-type-name>TCAPResourceAdaptorType</resource-adaptor-type-name>
-				<resource-adaptor-type-vendor>org.mobicents</resource-adaptor-type-vendor>
+				<resource-adaptor-type-vendor>org.restcomm</resource-adaptor-type-vendor>
 				<resource-adaptor-type-version>2.0</resource-adaptor-type-version>
 			</resource-adaptor-type-ref>
 			<activity-context-interface-factory-name>

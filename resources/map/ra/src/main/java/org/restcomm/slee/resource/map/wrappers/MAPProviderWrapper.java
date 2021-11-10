@@ -23,7 +23,6 @@
 package org.restcomm.slee.resource.map.wrappers;
 
 import javolution.util.FastMap;
-
 import org.restcomm.protocols.ss7.map.api.MAPDialog;
 import org.restcomm.protocols.ss7.map.api.MAPDialogListener;
 import org.restcomm.protocols.ss7.map.api.MAPParameterFactory;
@@ -214,41 +213,38 @@ public class MAPProviderWrapper implements MAPProvider {
 		return this.wrappedLSM;
 	}
 
-    @Override
-    public NetworkIdState getNetworkIdState(int networkId) {
-        if (this.wrappedProvider == null) {
-            throw new IllegalStateException("RA is has not been activated.");
-        }
-        return this.wrappedProvider.getNetworkIdState(networkId);
-    }
+	@Override
+	public FastMap<Integer, NetworkIdState> getNetworkIdStateList() {
+		if (this.wrappedProvider == null) {
+			throw new IllegalStateException("RA is has not been activated.");
+		}
+		return this.wrappedProvider.getNetworkIdStateList();
+	}
 
-    @Override
-    public FastMap<Integer, NetworkIdState> getNetworkIdStateList() {
-        if (this.wrappedProvider == null) {
-            throw new IllegalStateException("RA is has not been activated.");
-        }
-        return this.wrappedProvider.getNetworkIdStateList();
-    }
+	@Override
+	public NetworkIdState getNetworkIdState(int i) {
+		return this.wrappedProvider.getNetworkIdState(i);
+	}
 
-    @Override
-    public int getCumulativeCongestionLevel() {
-        return this.wrappedProvider.getCumulativeCongestionLevel();
-    }
+	@Override
+	public void setUserPartCongestionLevel(String congObject, int level) {
+		this.wrappedProvider.setUserPartCongestionLevel(congObject, level);
+	}
 
-    @Override
-    public int getExecutorCongestionLevel() {
-        return this.wrappedProvider.getExecutorCongestionLevel();
-    }
+	@Override
+	public int getMemoryCongestionLevel() {
+		return this.wrappedProvider.getMemoryCongestionLevel();
+	}
 
-    @Override
-    public int getMemoryCongestionLevel() {
-        return this.wrappedProvider.getMemoryCongestionLevel();
-    }
+	@Override
+	public int getExecutorCongestionLevel() {
+		return this.wrappedProvider.getExecutorCongestionLevel();
+	}
 
-    @Override
-    public void setUserPartCongestionLevel(String congObject, int level) {
-        this.wrappedProvider.setUserPartCongestionLevel(congObject, level);
-    }
+	@Override
+	public int getCumulativeCongestionLevel() {
+		return this.wrappedProvider.getCumulativeCongestionLevel();
+	}
 
 	public void setWrappedProvider(MAPProvider wrappedProvider) {
 		this.wrappedProvider = wrappedProvider;

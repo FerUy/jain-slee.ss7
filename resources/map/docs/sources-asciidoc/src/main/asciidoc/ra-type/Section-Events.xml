@@ -34,12 +34,12 @@
 				<varlistentry>
 					<term>Event Class</term>
 					<listitem>
-						<para>org.mobicents.slee.resource.cap.events.</para>
+						<para>org.restcomm.slee.resource.cap.events.</para>
 					</listitem>
 				</varlistentry>
 			</variablelist>
 			<para>Version for all defined events is 1.0</para>
-			<para>Vendor for all defined events is org.mobicents</para>
+			<para>Vendor for all defined events is org.restcomm</para>
 			<para>
 				Spaces where introduced in <literal>Name</literal>
 				column values, to correctly render the table. Please remove them when using copy/paste.
@@ -122,13 +122,13 @@
 					<term>Event Class</term>
 					<listitem>
 						<para>
-							org.mobicents.slee.resource.cap.events
+							org.restcomm.slee.resource.cap.events
 						</para>
 					</listitem>
 				</varlistentry>
 			</variablelist>
 			<para>Version for all defined events is 1.0</para>
-			<para>Vendor for all defined events is org.mobicents</para>
+			<para>Vendor for all defined events is org.restcomm</para>
 			<para>
 				Spaces where introduced in <literal>Name</literal>
 				column values, to correctly render the table. Please remove them when using copy/paste.
@@ -249,7 +249,7 @@
 				</varlistentry>
 			</variablelist>
 			<para>Version for all defined events is 1.0</para>
-			<para>Vendor for all defined events is org.mobicents</para>
+			<para>Vendor for all defined events is org.restcomm</para>
 			<para>Spaces where introduced in <literal>Name</literal> column values, to correctly render the table. Please remove them when using copy/paste.
 			</para>
 		</important>

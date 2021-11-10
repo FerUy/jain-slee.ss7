@@ -22,6 +22,7 @@
 			<plugin>
 				<groupId>org.mobicents.tools</groupId>
 				<artifactId>maven-library-plugin</artifactId>
+				<version>1.0.0.FINAL</version>
 				<executions>
 					<execution>
 						<goals>
